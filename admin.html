@@ -8,163 +8,328 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
 <style>
-:root{--blue:#2563eb;--green:#10b981;--ink:#1f2b52;--ink2:#55648a;--line:#e4edfb}
+:root{--blue:#2563eb;--blue2:#1d4ed8;--green:#10b981;--ink:#0f172a;--ink2:#5f6f92;--line:#e7effb;--card:#fff;--r:22px}
 *{box-sizing:border-box}
-body{margin:0;font-family:'Cairo','Segoe UI',Tahoma,sans-serif;color:var(--ink);background:linear-gradient(180deg,#eaf4ff,#f7fbff 60%,#fff);min-height:100vh;direction:rtl}
-a{color:var(--blue)}
+html,body{margin:0}
+body{font-family:'Cairo','Segoe UI',Tahoma,sans-serif;color:var(--ink);background:#05080f;min-height:100vh;direction:rtl;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.32;
+ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='150' height='150'><g font-family='monospace' font-size='9' fill='%2322c55e' fill-opacity='0.16'><text x='5' y='12'>0110 1001</text><text x='5' y='30'>1011 0010</text><text x='5' y='48'>1100 0101</text><text x='5' y='66'>0011 1010</text><text x='5' y='84'>1001 0110</text><text x='5' y='102'>0100 1101</text><text x='5' y='120'>1110 0001</text><text x='5' y='138'>1000 1110</text></g></svg>");
+ background-size:150px 150px}
+a{color:var(--blue);text-decoration:none}
 .hidden{display:none !important}
-.wrap{max-width:980px;margin:0 auto;padding:14px}
-.head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
-.brand{display:flex;align-items:center;gap:8px}
-.brand b{font-size:20px;color:var(--blue);font-weight:900}
-.brand i{font-size:20px;color:var(--green);font-weight:900;font-style:normal}
-.tag{font-size:11px;color:var(--ink2);margin:0 2px 10px}
-.card{background:#fff;border:1px solid #eef4fd;border-radius:20px;padding:14px;box-shadow:0 14px 34px rgba(37,99,235,.1);margin-bottom:12px}
-.btn{border:0;border-radius:12px;padding:10px 16px;font:inherit;font-weight:800;cursor:pointer;background:linear-gradient(90deg,#2563eb,#10b981);color:#fff}
-.btn.ghost{background:#fff;color:var(--ink2);border:1.5px solid var(--line)}
-.btn.small{padding:7px 11px;font-size:12px;border-radius:10px}
-.btn.red{background:#ef4444}
-input,select,textarea{width:100%;font:inherit;font-size:14px;padding:10px 12px;border:1.5px solid #dbe6f5;border-radius:12px;background:#fff;color:var(--ink)}
-textarea{min-height:70px;resize:vertical}
-label{display:block;font-size:12.5px;font-weight:800;margin:8px 2px 4px}
-.quick{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
-.quick a,.quick button{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;font:inherit;font-size:12.5px;font-weight:800;color:var(--ink);text-decoration:none;cursor:pointer}
-.quick a:hover,.quick button:hover{border-color:#2563eb;color:#2563eb}
-.quick .ic{font-size:14px;line-height:1}
-.quick .cur{background:#eff6ff;border-color:#bfdbfe;color:#1d4ed8}
-.quick .cp{color:#047857}
-.quick .cp.done{background:#ecfdf5;border-color:#a7f3d0}
-.tabs{display:flex;gap:8px;margin:10px 0}
-.tab{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:8px 16px;font:inherit;font-size:13px;font-weight:800;color:var(--ink2);cursor:pointer}
-.tab.on{background:var(--blue);border-color:var(--blue);color:#fff}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
-.kpi{background:#f8fbff;border:1px solid #e6eefb;border-radius:16px;padding:12px;text-align:center}
-.kpi b{display:block;font-size:26px;color:var(--blue)}
-.kpi span{font-size:11.5px;color:var(--ink2);font-weight:700}
-.bars{display:flex;align-items:stretch;gap:8px;height:170px;margin-top:12px}
-.bar{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}
-.bar i{display:block;width:100%;border-radius:8px 8px 4px 4px;background:linear-gradient(180deg,#60a5fa,#2563eb);min-height:4px}
-.bar span{font-size:10px;color:var(--ink2)}
-.bar em{font-size:11px;font-style:normal;font-weight:800;color:var(--ink)}
-table{width:100%;border-collapse:collapse;font-size:12.5px}
-th,td{padding:8px 6px;text-align:right;border-bottom:1px solid #eef4fd}
-th{font-size:11px;color:var(--ink2);font-weight:800;background:#f8fbff}
-.pill{display:inline-block;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:800}
-.pill.good{background:#dcfce7;color:#047857}
-.pill.mid{background:#fef3c7;color:#b45309}
-.pill.bad{background:#fee2e2;color:#b91c1c}
-.row{display:flex;gap:8px;flex-wrap:wrap}
-.row>*{flex:1 1 140px}
-.qitem{border:1px solid #eef4fd;border-radius:14px;padding:10px;margin-bottom:8px;background:#f9fbff}
-.qitem b{display:block;font-size:13.5px;margin-bottom:4px}
-.qitem ol{margin:4px 18px 6px 0;padding:0;font-size:12px;color:var(--ink2)}
-.qitem .acts{display:flex;gap:6px}
-.msg{font-size:12.5px;font-weight:800;margin:8px 2px}
-.msg.err{color:#b91c1c}
-.msg.ok{color:#047857}
-.login-box{max-width:380px;margin:60px auto;background:#fff;border-radius:22px;padding:20px;box-shadow:0 20px 50px rgba(37,99,235,.16);border:1px solid #eef4fd}
-.login-box h1{font-size:20px;margin:0 0 4px}
-.login-box p{font-size:12px;color:var(--ink2);margin:0 0 12px}
-.note{font-size:11px;color:#94a3b8;line-height:1.7}
+.wrap{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:16px 14px 26px}
+.card{background:var(--card);border-radius:var(--r);padding:16px;box-shadow:0 16px 38px rgba(3,10,25,.34);border:1px solid rgba(231,239,251,.9)}
+.card+.card{margin-top:14px}
+
+/* ---------- الهيدر ---------- */
+.head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brandbox{display:flex;align-items:center;gap:10px}
+.logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(145deg,#60a5fa,#2563eb);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 18px rgba(37,99,235,.35);flex:none}
+.logo svg{width:26px;height:26px;fill:#fff}
+.brandbox h1{margin:0;font-size:19px;font-weight:900;color:#16244a;letter-spacing:-.2px}
+.brandbox h1 i{font-style:normal;color:var(--blue)}
+.brandbox p{margin:2px 0 0;font-size:11.5px;color:var(--ink2);font-weight:700}
+.hello{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:800;color:var(--blue);margin-top:4px}
+.userbox{display:flex;align-items:center;gap:8px}
+.avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(145deg,#3b82f6,#1d4ed8);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:15px;position:relative;flex:none}
+.avatar .dot{position:absolute;bottom:-1px;left:-1px;width:11px;height:11px;border-radius:50%;background:#22c55e;border:2px solid #fff}
+.mail{font-size:11.5px;font-weight:800;color:#334155;display:flex;align-items:center;gap:4px;background:#f5f9ff;border:1px solid var(--line);border-radius:999px;padding:6px 10px}
+.logout{display:inline-flex;align-items:center;gap:6px;background:#fff0f3;color:#e11d48;border:1.5px solid #fecdd3;border-radius:12px;padding:8px 12px;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer}
+.logout:hover{background:#ffe4e9}
+
+/* ---------- شريط التابات + اللينكات ---------- */
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:14px}
+.tabs{display:flex;gap:6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:5px;box-shadow:0 12px 28px rgba(3,10,25,.3)}
+.tab{display:inline-flex;align-items:center;gap:6px;background:transparent;border:0;border-radius:12px;padding:9px 14px;font:inherit;font-size:13px;font-weight:800;color:#475569;cursor:pointer}
+.tab svg{width:15px;height:15px;fill:currentColor;opacity:.75}
+.tab.on{background:linear-gradient(135deg,#3b82f6,#1d4ed8);color:#fff;box-shadow:0 8px 18px rgba(37,99,235,.35)}
+.tab.on svg{opacity:1}
+.quick{display:flex;gap:8px;flex-wrap:wrap}
+.qbtn{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:9px 12px;font:inherit;font-size:12.5px;font-weight:800;color:#1e293b;cursor:pointer;box-shadow:0 10px 24px rgba(3,10,25,.28)}
+.qbtn svg{width:15px;height:15px;fill:currentColor}
+.qbtn:hover{border-color:#93c5fd;color:var(--blue)}
+.qbtn.cp{color:#047857;border-color:#a7f3d0;background:#f0fdf7}
+.qbtn.cp.done{background:#dcfce7;border-color:#6ee7b7}
+
+/* ---------- كروت الإحصاءات ---------- */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 12px 26px rgba(3,10,25,.26);position:relative}
+.kpi .t{font-size:11.5px;font-weight:800;color:var(--ink2);display:flex;align-items:center;justify-content:space-between;gap:6px}
+.kpi .ic{width:34px;height:34px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex:none}
+.kpi .ic svg{width:17px;height:17px;fill:currentColor}
+.kpi b{display:block;font-size:28px;font-weight:900;line-height:1.25;margin-top:6px;color:#12203f}
+.kpi .badge{display:inline-flex;align-items:center;gap:3px;font-size:10.5px;font-weight:800;border-radius:999px;padding:3px 8px;margin-top:6px}
+.badge.up{background:#dcfce7;color:#047857}
+.badge.flat{background:#eef4ff;color:#1d4ed8}
+.badge.mute{background:#f1f5f9;color:#64748b}
+.ic.blue{background:#e0edff;color:#2563eb}
+.ic.purple{background:#ede9fe;color:#7c3aed}
+.ic.green{background:#dcfce7;color:#059669}
+.ic.orange{background:#ffedd5;color:#ea580c}
+
+/* ---------- الرسم البياني ---------- */
+.grid2{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;margin-top:14px}
+.ctitle{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:6px}
+.ctitle h3{margin:0;font-size:14px;font-weight:900;color:#16244a}
+.ctitle p{margin:2px 0 0;font-size:11px;color:var(--ink2);font-weight:700}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;color:#1d4ed8;background:#eff6ff;border:1px solid #dbeafe;border-radius:999px;padding:4px 9px;white-space:nowrap}
+.chip svg{width:12px;height:12px;fill:currentColor}
+.chart{display:flex;gap:8px;height:196px;margin-top:10px}
+.yaxis{display:flex;flex-direction:column;justify-content:space-between;font-size:10px;font-weight:800;color:#94a3b8;padding:2px 0 18px}
+.plot{position:relative;flex:1;display:flex;align-items:flex-end;gap:8px;padding-bottom:18px;
+ background:repeating-linear-gradient(to top,#eef4ff 0 1px,transparent 1px 33%)}
+.col{position:relative;flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+.col .bar{width:100%;max-width:34px;border-radius:8px 8px 4px 4px;background:linear-gradient(180deg,#60a5fa,#2563eb);min-height:3px;transition:height .3s;position:relative}
+.col .bar.zero{background:#dbeafe}
+.col span{position:absolute;bottom:-18px;font-size:10px;font-weight:800;color:#64748b}
+.col .bar .tip{position:absolute;bottom:100%;margin-bottom:6px;left:50%;transform:translateX(-50%);background:#1d4ed8;color:#fff;font-size:10px;font-weight:800;border-radius:8px;padding:3px 7px;white-space:nowrap;box-shadow:0 6px 14px rgba(29,78,216,.35)}
+
+/* ---------- الدونات ---------- */
+.donutwrap{display:flex;align-items:center;gap:12px;margin-top:8px}
+.donut{position:relative;width:132px;height:132px;flex:none}
+.donut svg{transform:rotate(-90deg)}
+.donut .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.donut .c b{font-size:24px;font-weight:900;color:#12203f;line-height:1}
+.donut .c span{font-size:9.5px;font-weight:800;color:var(--ink2)}
+.legend{flex:1;display:flex;flex-direction:column;gap:5px;max-width:210px}
+.legend div{display:flex;align-items:center;justify-content:space-between;font-size:11.5px;font-weight:800;color:#334155}
+.legend i{width:9px;height:9px;border-radius:50%;display:inline-block;margin-inline-end:6px}
+.legend b{font-weight:900;color:#0f172a}
+.hintbox{display:flex;gap:8px;align-items:flex-start;background:#eff6ff;border:1px solid #dbeafe;border-radius:12px;padding:9px 10px;margin-top:10px;font-size:10.5px;font-weight:700;color:#1e40af;line-height:1.6}
+.hintbox svg{width:14px;height:14px;fill:#2563eb;flex:none;margin-top:2px}
+
+/* ---------- الجداول ---------- */
+.tblwrap{overflow-x:auto;margin-top:10px;border-radius:14px}
+table{width:100%;border-collapse:collapse;font-size:12px;min-width:640px}
+thead th{background:#eff5ff;color:#334155;font-weight:900;font-size:11px;padding:9px 8px;text-align:right;white-space:nowrap}
+thead th svg{width:12px;height:12px;fill:#64748b;vertical-align:-2px;margin-inline-start:3px}
+tbody td{padding:9px 8px;border-bottom:1px solid #f1f5f9;vertical-align:middle;color:#1e293b;font-weight:700}
+tbody tr:hover{background:#f8fbff}
+.who{display:flex;align-items:center;gap:7px}
+.who .av{width:28px;height:28px;border-radius:50%;color:#fff;font-weight:900;font-size:12px;display:flex;align-items:center;justify-content:center;flex:none}
+.who small{display:block;font-size:9.5px;color:#94a3b8;font-weight:700}
+.sub{display:inline-block;border-radius:8px;padding:3px 8px;font-size:10.5px;font-weight:900;white-space:nowrap}
+.pctbar{display:flex;align-items:center;gap:6px;min-width:96px}
+.pctbar i{flex:1;height:7px;border-radius:999px;background:#eef2f9;overflow:hidden;display:block}
+.pctbar i b{display:block;height:100%;border-radius:999px}
+.pctbar em{font-style:normal;font-size:11px;font-weight:900}
+.time{font-size:10.5px;color:#64748b;font-weight:700;white-space:nowrap}
+.time svg{width:11px;height:11px;fill:#94a3b8;vertical-align:-1px}
+.empty{display:flex;flex-direction:column;align-items:center;gap:6px;padding:26px 10px;color:#94a3b8;text-align:center}
+.empty .eic{width:46px;height:46px;border-radius:14px;background:#eff6ff;display:flex;align-items:center;justify-content:center}
+.empty .eic svg{width:22px;height:22px;fill:#60a5fa}
+.empty b{font-size:13px;color:#334155;font-weight:900}
+.empty span{font-size:11px;font-weight:700}
+
+/* ---------- فورم الأسئلة ---------- */
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.frow3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+label{display:flex;align-items:center;gap:5px;font-size:11.5px;font-weight:900;color:#334155;margin:8px 0 5px}
+label svg{width:13px;height:13px;fill:#64748b}
+input[type=text],input[type=email],input[type=password],select,textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;font-size:12.5px;font-weight:700;color:#1e293b;background:#fbfdff;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#93c5fd;background:#fff;box-shadow:0 0 0 3px rgba(147,197,253,.25)}
+textarea{min-height:64px;resize:vertical}
+.opt{display:flex;align-items:center;gap:8px}
+.opt .ltr{width:26px;height:26px;border-radius:9px;color:#fff;font-weight:900;font-size:12px;display:flex;align-items:center;justify-content:center;flex:none}
+.ltr.a{background:#2563eb}.ltr.b{background:#7c3aed}.ltr.c{background:#f59e0b}.ltr.d{background:#ec4899}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:13px;padding:11px 16px;font:inherit;font-size:13px;font-weight:900;cursor:pointer;background:linear-gradient(135deg,#3b82f6,#1d4ed8);color:#fff;box-shadow:0 10px 22px rgba(37,99,235,.32)}
+.btn svg{width:15px;height:15px;fill:currentColor}
+.btn.wide{width:100%;margin-top:14px;padding:13px}
+.btn.ghost{background:#fff;color:#475569;border:1.5px solid var(--line);box-shadow:none}
+.btn.danger{background:#fff1f4;color:#e11d48;border:1.5px solid #fecdd3;box-shadow:none}
+.btn.small{padding:7px 11px;font-size:11.5px;border-radius:10px}
+.btn.blue{background:linear-gradient(135deg,#3b82f6,#1d4ed8)}
+.msg{font-size:12px;font-weight:800;margin:8px 2px}
+.msg.err{color:#b91c1c}.msg.ok{color:#047857}
+.note{font-size:10.5px;color:#94a3b8;line-height:1.7;font-weight:700}
+.newchip{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;color:#1d4ed8;background:#eff6ff;border:1px solid #dbeafe;border-radius:999px;padding:4px 9px}
+
+/* ---------- قائمة الأسئلة ---------- */
+.qtop{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.qtop h3{margin:0;font-size:14px;font-weight:900;color:#16244a;display:flex;align-items:center;gap:6px}
+.count{background:#eff6ff;color:#1d4ed8;border-radius:8px;font-size:11px;font-weight:900;padding:2px 8px}
+.qfilters{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.qfilters .grow{flex:1;min-width:180px}
+.qitem{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;padding:11px;margin-top:9px;background:#fbfdff}
+.qitem .num{width:24px;height:24px;border-radius:8px;background:#e0edff;color:#1d4ed8;font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center;flex:none}
+.qitem .body{flex:1;min-width:0}
+.qitem .qt{font-size:12.5px;font-weight:900;color:#16244a;margin-bottom:6px}
+.qitem .tags{display:flex;gap:5px;flex-wrap:wrap}
+.qitem .tag{font-size:10px;font-weight:800;color:#475569;background:#f1f5f9;border-radius:7px;padding:2px 7px;display:inline-flex;align-items:center;gap:3px}
+.qitem .tag.ok{background:#dcfce7;color:#047857}
+.qitem .tag i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.qitem .acts{display:flex;flex-direction:column;gap:5px}
+@media(max-width:720px){
+ .kpis{grid-template-columns:1fr 1fr}
+ .grid2{grid-template-columns:1fr}
+ .frow,.frow3{grid-template-columns:1fr}
+ .head{justify-content:center;text-align:center}
+ .brandbox{flex-direction:row-reverse}
+ .bar{justify-content:center}
+ .qitem{flex-wrap:wrap}
+ .qitem .acts{flex-direction:row;width:100%}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
 
-  <div id="login" class="login-box">
-    <h1>لوحة تحكم يوزر تعليمي</h1>
-    <p>الدخول لصاحب الموقع بس.</p>
-    <label for="email">الإيميل</label>
-    <input id="email" type="email" autocomplete="username" placeholder="you@example.com" />
-    <label for="password">الباسورد</label>
-    <input id="password" type="password" autocomplete="current-password" placeholder="••••••••" />
-    <div class="msg err" id="loginMsg"></div>
-    <button class="btn" id="loginBtn" style="width:100%;margin-top:10px">دخول</button>
-    <p class="note" style="margin-top:12px">الباسورد محفوظ في الـ Vault بتاع Instinct.</p>
+<div id="login" class="card" style="max-width:400px;margin:60px auto">
+  <div class="brandbox" style="justify-content:center;margin-bottom:10px">
+    <div class="logo"><svg viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/></svg></div>
   </div>
+  <h1 style="font-size:19px;font-weight:900;margin:0 0 4px;text-align:center;color:#16244a">لوحة تحكم يوزر تعليمي</h1>
+  <p class="note" style="text-align:center;margin:0 0 12px">الدخول لصاحب الموقع بس.</p>
+  <label for="email"><svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg> الإيميل</label>
+  <input id="email" type="email" autocomplete="username" placeholder="you@example.com" />
+  <label for="password"><svg viewBox="0 0 24 24"><path d="M17 9V7a5 5 0 0 0-10 0v2H5v12h14V9h-2zM9 7a3 3 0 0 1 6 0v2H9V7z"/></svg> الباسورد</label>
+  <input id="password" type="password" autocomplete="current-password" placeholder="••••••••" />
+  <div class="msg" id="loginMsg"></div>
+  <button class="btn wide" id="loginBtn">دخول</button>
+</div>
 
-  <div id="app" class="hidden">
+<div id="app" class="hidden">
+  <div class="card">
     <div class="head">
-      <div class="brand"><b>يوزر</b> <i>تعليمي</i></div>
-      <div style="display:flex;gap:8px;align-items:center">
-        <span id="who" class="tag" style="margin:0"></span>
-        <button class="btn ghost small" id="logoutBtn">خروج</button>
+      <div class="brandbox">
+        <div class="logo"><svg viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/></svg></div>
+        <div>
+          <h1>يوزر <i>تعليمي</i> - لوحة التحكم</h1>
+          <p>لوحة التحكم — الزوار والنتائج والأسئلة</p>
+          <span class="hello">أهلاً يوسف وائل</span>
+        </div>
+      </div>
+      <div class="userbox">
+        <button class="logout" id="logoutBtn"><svg viewBox="0 0 24 24" style="width:14px;height:14px;fill:currentColor"><path d="M10 17l5-5-5-5v3H3v4h7v3zM19 3h-6v2h6v14h-6v2h6a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2z"/></svg> خروج</button>
+        <span class="mail"><span id="who">—</span><svg viewBox="0 0 24 24" style="width:12px;height:12px;fill:#94a3b8"><path d="m7 10 5 5 5-5z"/></svg></span>
+        <span class="avatar">ي<span class="dot"></span></span>
       </div>
     </div>
-    <p class="tag">لوحة التحكم — الزوار والنتايج والأسئلة</p>
-    <div class="quick">
-      <a class="cur" href="https://youzertaleemi.github.io/admin.html" target="_blank" rel="noopener"><span class="ic">🔐</span> لوحة التحكم</a>
-      <a href="https://youzertaleemi.github.io/" target="_blank" rel="noopener"><span class="ic">🌐</span> الموقع الرئيسي</a>
-      <button type="button" class="cp" id="copySite"><span class="ic">🔗</span> انسخ لينك المشاركة</button>
-    </div>
-
-
-    <div class="tabs">
-      <button class="tab on" data-tab="overview">نظرة عامة</button>
-      <button class="tab" data-tab="results">النتايج</button>
-      <button class="tab" data-tab="questions">الأسئلة</button>
-    </div>
-
-    <section id="tab-overview">
-      <div class="card">
-        <div class="kpis" id="kpis"></div>
-        <h3 style="font-size:14px;margin:16px 0 0">الزيارات آخر 7 أيام</h3>
-        <div class="bars" id="bars"></div>
-      </div>
-      <div class="card">
-        <h3 style="font-size:14px;margin:0 0 8px">الامتحانات حسب المادة</h3>
-        <div id="bySubject"></div>
-      </div>
-      <div class="card">
-        <h3 style="font-size:14px;margin:0 0 8px">آخر النتايج</h3>
-        <div id="lastResults"></div>
-      </div>
-    </section>
-
-    <section id="tab-results" class="hidden">
-      <div class="card">
-        <div class="row">
-          <div><label for="rGrade">الصف</label><select id="rGrade"></select></div>
-          <div><label for="rSubject">المادة</label><select id="rSubject"></select></div>
-        </div>
-        <div class="kpis" id="resKpis" style="margin-top:12px"></div>
-        <div id="resTable" style="margin-top:12px"></div>
-      </div>
-    </section>
-
-    <section id="tab-questions" class="hidden">
-      <div class="card">
-        <div class="row">
-          <div><label for="qGrade">الصف</label><select id="qGrade"></select></div>
-          <div><label for="qSubject">المادة</label><select id="qSubject"></select></div>
-          <div><label for="qExam">الامتحان</label><select id="qExam"></select></div>
-          <div><label for="qTerm">الترم</label><select id="qTerm"><option value="1">الترم الأول</option><option value="2">الترم الثاني</option></select></div>
-        </div>
-        <div class="msg" id="qMsg"></div>
-        <div id="qList"></div>
-      </div>
-      <div class="card">
-        <h3 style="font-size:14px;margin:0 0 8px" id="qFormTitle">إضافة سؤال جديد</h3>
-        <label for="fQ">السؤال</label>
-        <textarea id="fQ" placeholder="نص السؤال"></textarea>
-        <div class="row" style="margin-top:6px">
-          <div><label for="fA">اختيار أ</label><input id="fA" /></div>
-          <div><label for="fB">اختيار ب</label><input id="fB" /></div>
-        </div>
-        <div class="row" style="margin-top:6px">
-          <div><label for="fC">اختيار ج</label><input id="fC" /></div>
-          <div><label for="fD">اختيار د</label><input id="fD" /></div>
-        </div>
-        <label for="fAns">الإجابة الصح</label>
-        <select id="fAns"><option value="0">أ</option><option value="1">ب</option><option value="2">ج</option><option value="3">د</option></select>
-        <div style="display:flex;gap:8px;margin-top:12px">
-          <button class="btn" id="saveQ">حفظ السؤال</button>
-          <button class="btn ghost" id="cancelQ">إلغاء التعديل</button>
-        </div>
-        <p class="note">أسئلة كل صف/مادة/امتحان/ترم موجودة هنا، وأي تعديل أو حذف أو إضافة بيظهر للطلبة على طول في نفس الامتحان.</p>
-      </div>
-    </section>
   </div>
+
+  <div class="bar">
+    <div class="quick">
+      <a class="qbtn" href="https://youzertaleemi.github.io/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.93 6h-2.95a15.7 15.7 0 0 0-1.38-3.56A8.03 8.03 0 0 1 18.93 8zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14a8.2 8.2 0 0 1 0-4h3.38a16.5 16.5 0 0 0 0 4H4.26zm.81 2h2.95c.32 1.25.78 2.45 1.38 3.56A8.03 8.03 0 0 1 5.07 16zm2.95-8H5.07a8.03 8.03 0 0 1 4.33-3.56A15.7 15.7 0 0 0 8.02 8zM12 19.96a13.7 13.7 0 0 1-1.91-3.96h3.82A13.7 13.7 0 0 1 12 19.96zM14.34 14H9.66a14.6 14.6 0 0 1 0-4h4.68a14.6 14.6 0 0 1 0 4zm.26 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56zM16.36 14a16.5 16.5 0 0 0 0-4h3.38a8.2 8.2 0 0 1 0 4h-3.38z"/></svg> الموقع الرئيسي</a>
+      <button type="button" class="qbtn cp" id="copySite"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2z"/></svg> انسخ لينك المشاركة</button>
+    </div>
+    <div class="tabs">
+      <button class="tab on" data-tab="overview"><svg viewBox="0 0 24 24"><path d="M4 20h3V10H4v10zm6.5 0h3V4h-3v16zM17 20h3v-7h-3v7z"/></svg> نظرة عامة</button>
+      <button class="tab" data-tab="results"><svg viewBox="0 0 24 24"><path d="M3 5h18v2H3V5zm0 6h18v2H3v-2zm0 6h12v2H3v-2z"/></svg> النتائج</button>
+      <button class="tab" data-tab="questions"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm.9 15.2h-1.8v-1.8h1.8v1.8zm1.6-6.1-.8.8c-.6.6-1 1.1-1 2.1h-1.8v-.5c0-.8.4-1.5 1-2.1l1.1-1.1c.3-.3.5-.7.5-1.2a2 2 0 1 0-4 0H7.7a3.8 3.8 0 1 1 7.6 0c0 .8-.3 1.5-.8 2z"/></svg> الأسئلة</button>
+    </div>
+  </div>
+
+  <!-- ============ نظرة عامة ============ -->
+  <section id="tab-overview">
+    <div class="kpis" id="kpis"></div>
+    <div class="grid2">
+      <div class="card">
+        <div class="ctitle">
+          <div><h3>الزيارات آخر 7 أيام</h3><p>عدد زيارات الموقع خلال الأسبوع</p></div>
+          <span class="chip"><svg viewBox="0 0 24 24"><path d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2H7zm12 8v10H5V10h14z"/></svg> آخر 7 أيام</span>
+        </div>
+        <div class="chart">
+          <div class="yaxis" id="yaxis"></div>
+          <div class="plot" id="bars"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="ctitle">
+          <div><h3>الامتحانات حسب المادة</h3><p>توزيع الامتحانات المكتملة</p></div>
+        </div>
+        <div class="donutwrap">
+          <div class="donut">
+            <svg viewBox="0 0 140 140" width="132" height="132" id="donut"></svg>
+            <div class="c"><b id="donutN">0</b><span>امتحان مكتمل</span></div>
+          </div>
+          <div class="legend" id="legend"></div>
+        </div>
+        <div class="hintbox" id="donutHint"></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="ctitle">
+        <div><h3>آخر النتائج</h3><p>أحدث نتائج الامتحانات المسجلة من الطلاب</p></div>
+      </div>
+      <div id="lastResults"></div>
+    </div>
+  </section>
+
+  <!-- ============ النتائج ============ -->
+  <section id="tab-results" class="hidden">
+    <div class="card">
+      <div class="ctitle">
+        <div><h3>النتائج</h3><p>جميع نتائج الامتحانات المسجلة من الطلاب</p></div>
+      </div>
+      <div class="qfilters">
+        <button class="btn danger small" id="clearResults"><svg viewBox="0 0 24 24"><path d="M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg> مسح الكل</button>
+        <button class="btn small" id="refreshResults"><svg viewBox="0 0 24 24"><path d="M12 5V2L8 6l4 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg> تحديث</button>
+        <div class="grow"><input type="text" id="rSearch" placeholder="ابحث بالاسم أو المادة..." /></div>
+        <div style="min-width:150px"><select id="rGrade"></select></div>
+        <div style="min-width:150px"><select id="rSubject"></select></div>
+      </div>
+      <div class="tblwrap"><div id="resTable"></div></div>
+      <div class="qtop" style="margin-top:10px">
+        <span class="note" id="resCount"></span>
+        <div class="tabs" id="pager" style="box-shadow:none;border:0;padding:0;background:transparent"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ الأسئلة ============ -->
+  <section id="tab-questions" class="hidden">
+    <div class="card">
+      <div class="ctitle">
+        <div><h3 id="qFormTitle">إضافة سؤال جديد</h3><p>أضف سؤالاً جديداً وحدد الإجابة الصحيحة قبل الحفظ.</p></div>
+        <span class="newchip">أسئلة جديدة</span>
+      </div>
+      <div class="frow3">
+        <div><label for="qGrade"><svg viewBox="0 0 24 24"><path d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2H7zm12 8v10H5V10h14z"/></svg> السنة الدراسية</label><select id="qGrade"></select></div>
+        <div><label for="qSubject"><svg viewBox="0 0 24 24"><path d="M18 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zM8 6h8v2H8V6zm0 4h8v2H8v-2zm0 4h5v2H8v-2z"/></svg> المادة</label><select id="qSubject"></select></div>
+        <div><label for="qExam"><svg viewBox="0 0 24 24"><path d="M19 3h-4.18A3 3 0 0 0 12 1a3 3 0 0 0-2.82 2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/></svg> اختر الامتحان</label><select id="qExam"></select></div>
+      </div>
+      <div class="frow">
+        <div><label for="qTerm"><svg viewBox="0 0 24 24"><path d="M12 2 1 9l11 6 9-4.91V17h2V9L12 3z"/></svg> الترم</label><select id="qTerm"><option value="1">الترم الأول</option><option value="2">الترم الثاني</option></select></div>
+        <div><label for="fAns"><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg> الإجابة الصحيحة</label><select id="fAns"><option value="0">أ</option><option value="1">ب</option><option value="2">ج</option><option value="3">د</option></select></div>
+      </div>
+      <label for="fQ"><svg viewBox="0 0 24 24"><path d="M3 17.2V21h3.8L17.8 10 14 6.2 3 17.2zM20.7 7.1a1 1 0 0 0 0-1.4l-2.4-2.4a1 1 0 0 0-1.4 0l-1.8 1.8L19 8.9l1.7-1.8z"/></svg> نص السؤال</label>
+      <textarea id="fQ" maxlength="500" placeholder="اكتب نص السؤال هنا... مثال: ما هي العاصمة الرسمية لمصر؟"></textarea>
+      <div class="note" id="fQcount">0 / 500</div>
+      <div class="frow">
+        <div><label><span class="ltr a" style="width:18px;height:18px;font-size:10px">أ</span> الاختيار الأول</label><input type="text" id="fA" placeholder="اكتب الاختيار الأول..." /></div>
+        <div><label><span class="ltr b" style="width:18px;height:18px;font-size:10px">ب</span> الاختيار الثاني</label><input type="text" id="fB" placeholder="اكتب الاختيار الثاني..." /></div>
+      </div>
+      <div class="frow">
+        <div><label><span class="ltr c" style="width:18px;height:18px;font-size:10px">ج</span> الاختيار الثالث</label><input type="text" id="fC" placeholder="اكتب الاختيار الثالث..." /></div>
+        <div><label><span class="ltr d" style="width:18px;height:18px;font-size:10px">د</span> الاختيار الرابع</label><input type="text" id="fD" placeholder="اكتب الاختيار الرابع..." /></div>
+      </div>
+      <div class="note" style="margin-top:8px">حدد الإجابة الصحيحة من الاختيارات الأربعة — سيتم حفظ السؤال وإضافته لبنك الأسئلة فورًا.</div>
+      <div class="msg" id="qMsg"></div>
+      <div style="display:flex;gap:8px">
+        <button class="btn wide" id="saveQ" style="margin-top:6px"><svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg> إضافة السؤال</button>
+        <button class="btn ghost" id="cancelQ" style="margin-top:6px;flex:none;min-width:120px;white-space:nowrap">مسح النموذج</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="qtop">
+        <div>
+          <h3>الأسئلة الحالية <span class="count" id="qCount">0</span></h3>
+          <p class="note" style="margin:2px 0 0">جميع الأسئلة المضافة إلى بنك الأسئلة</p>
+        </div>
+        <button class="btn ghost small" id="qReload"><svg viewBox="0 0 24 24"><path d="M12 5V2L8 6l4 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg> تحديث القائمة</button>
+      </div>
+      <div class="qfilters">
+        <div class="grow"><input type="text" id="qSearch" placeholder="ابحث عن سؤال..." /></div>
+      </div>
+      <div id="qList"></div>
+    </div>
+  </section>
+
+  <div style="text-align:center;color:#7c8aa5;font-size:11px;font-weight:700;margin:18px 0 0">
+    صنع بـ ❤ من إبداع وتطوير المبرمج يوسف وائل &nbsp;•&nbsp; يوزر تعليمي - جميع الحقوق محفوظة 2026
+  </div>
+</div>
 </div>
 
 <script>
@@ -172,27 +337,26 @@ const SUPA_URL = 'https://rdromfivfdychesprzbq.supabase.co';
 const SUPA_KEY = 'sb_publishable_2ugKsq9KBnlQgM-lxapGbQ_oxRCvYs5';
 const GRADES = [['g1','الصف الأول الابتدائي'],['g2','الصف الثاني الابتدائي'],['g3','الصف الثالث الابتدائي'],['g4','الصف الرابع الابتدائي'],['g5','الصف الخامس الابتدائي'],['g6','الصف السادس الابتدائي'],['p1','الصف الأول الإعدادي'],['p2','الصف الثاني الإعدادي'],['p3','الصف الثالث الإعدادي']];
 const SUBJECTS = [['ar','اللغة العربية'],['math','الرياضيات'],['en','اللغة الإنجليزية'],['rel','الدين'],['ict','تكنولوجيا ومعلومات'],['sci','العلوم'],['soc','الدراسات الاجتماعية']];
+const SUB_COLOR = {ar:['#ede9fe','#6d28d9'],math:['#dbeafe','#1d4ed8'],en:['#fef3c7','#b45309'],rel:['#dcfce7','#047857'],ict:['#cffafe','#0e7490'],sci:['#fce7f3','#be185d'],soc:['#e0e7ff','#3730a3']};
+const AV_COLOR = ['#2563eb','#059669','#ea580c','#db2777','#7c3aed','#0891b2','#ca8a04'];
 const gName = (id) => (GRADES.find(g => g[0] === id) || [, id])[1];
 const sName = (id) => (SUBJECTS.find(s => s[0] === id) || [, id])[1];
+const sColor = (id) => SUB_COLOR[id] || ['#f1f5f9','#475569'];
 const SESSION_KEY = 'yz_admin_session';
-let session = null;
-let editingId = null;
+let session = null, editingId = null, allResults = [], page = 1, qRows = [];
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const num = (n) => Number(n || 0).toLocaleString('en-US');
+const initials = (n) => (String(n || '؟').trim()[0] || '؟');
+const avColor = (n) => AV_COLOR[Math.abs(String(n || '').split('').reduce((a, c) => a + c.charCodeAt(0), 0)) % AV_COLOR.length];
 
-function loadSession() {
-  try { session = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null'); } catch { session = null; }
-}
-function saveSession(s) {
-  session = s;
-  try { if (s) localStorage.setItem(SESSION_KEY, JSON.stringify(s)); else localStorage.removeItem(SESSION_KEY); } catch {}
-}
+function loadSession() { try { session = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null'); } catch { session = null; } }
+function saveSession(s) { session = s; try { if (s) localStorage.setItem(SESSION_KEY, JSON.stringify(s)); else localStorage.removeItem(SESSION_KEY); } catch {} }
 
 async function signIn(email, password) {
   const res = await fetch(`${SUPA_URL}/auth/v1/token?grant_type=password`, {
-    method: 'POST',
-    headers: { apikey: SUPA_KEY, 'Content-Type': 'application/json' },
+    method: 'POST', headers: { apikey: SUPA_KEY, 'Content-Type': 'application/json' },
     body: JSON.stringify({ email, password }),
   });
   const data = await res.json();
@@ -200,12 +364,10 @@ async function signIn(email, password) {
   saveSession({ access_token: data.access_token, refresh_token: data.refresh_token, email: data.user?.email, at: Date.now() });
   return data;
 }
-
 async function refreshSession() {
   if (!session?.refresh_token) throw new Error('انتهت الجلسة');
   const res = await fetch(`${SUPA_URL}/auth/v1/token?grant_type=refresh_token`, {
-    method: 'POST',
-    headers: { apikey: SUPA_KEY, 'Content-Type': 'application/json' },
+    method: 'POST', headers: { apikey: SUPA_KEY, 'Content-Type': 'application/json' },
     body: JSON.stringify({ refresh_token: session.refresh_token }),
   });
   const data = await res.json();
@@ -213,16 +375,10 @@ async function refreshSession() {
   saveSession({ access_token: data.access_token, refresh_token: data.refresh_token, email: data.user?.email, at: Date.now() });
   return data.access_token;
 }
-
 async function api(path, opts = {}, retried = false) {
   const res = await fetch(`${SUPA_URL}/rest/v1/${path}`, {
     ...opts,
-    headers: {
-      apikey: SUPA_KEY,
-      Authorization: `Bearer ${session?.access_token || SUPA_KEY}`,
-      'Content-Type': 'application/json',
-      ...(opts.headers || {}),
-    },
+    headers: { apikey: SUPA_KEY, Authorization: `Bearer ${session?.access_token || SUPA_KEY}`, 'Content-Type': 'application/json', ...(opts.headers || {}) },
   });
   if (res.status === 401 && !retried) { await refreshSession(); return api(path, opts, true); }
   if (!res.ok) throw new Error(`خطأ ${res.status}: ${(await res.text()).slice(0, 120)}`);
@@ -231,190 +387,296 @@ async function api(path, opts = {}, retried = false) {
   return txt ? JSON.parse(txt) : null;
 }
 
-function dayKey(d) { return new Date(d).toISOString().slice(0, 10); }
-function fmtDate(d) { return new Date(d).toLocaleDateString('ar-EG', { day: 'numeric', month: 'short' }) + ' ' + new Date(d).toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }); }
+const dayKey = (d) => new Date(d).toISOString().slice(0, 10);
+const fmtDate = (d) => new Date(d).toLocaleDateString('ar-EG-u-nu-latn', { day: 'numeric', month: 'short' }) + ' ' + new Date(d).toLocaleTimeString('ar-EG-u-nu-latn', { hour: '2-digit', minute: '2-digit' });
+function relTime(d) {
+  const diff = Date.now() - new Date(d).getTime(), m = Math.round(diff / 60000);
+  const t = new Date(d).toLocaleTimeString('ar-EG-u-nu-latn', { hour: '2-digit', minute: '2-digit' });
+  if (m < 1) return 'الآن - ' + t;
+  if (m < 60) return `منذ ${num(m)} د - ${t}`;
+  const h = Math.round(m / 60);
+  if (h < 24) return `اليوم - ${t}`;
+  if (h < 48) return `أمس - ${t}`;
+  return fmtDate(d);
+}
+const pctOf = (r) => r.total ? Math.round((r.score / r.total) * 100) : 0;
+const pctColor = (p) => p >= 70 ? '#10b981' : p >= 50 ? '#f59e0b' : '#ef4444';
 
-/* ---------- نظرة عامة ---------- */
+/* ================= نظرة عامة ================= */
+const IC = {
+  eye:'<svg viewBox="0 0 24 24"><path d="M12 5c-7 0-10 7-10 7s3 7 10 7 10-7 10-7-3-7-10-7zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm0-6a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg>',
+  bars:'<svg viewBox="0 0 24 24"><path d="M4 20h3V10H4v10zm6.5 0h3V4h-3v16zM17 20h3v-7h-3v7z"/></svg>',
+  users:'<svg viewBox="0 0 24 24"><path d="M16 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-8 0a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm0 2c-3 0-6 1.5-6 4v3h12v-3c0-2.5-3-4-6-4zm8 0c-.6 0-1.2.1-1.8.2 1.1.9 1.8 2.2 1.8 3.8v3h6v-3c0-2.5-3-4-6-4z"/></svg>',
+  clip:'<svg viewBox="0 0 24 24"><path d="M19 3h-4.18A3 3 0 0 0 12 1a3 3 0 0 0-2.82 2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/></svg>',
+  info:'<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>',
+  clock:'<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 11H7v-2h4V6h2v7z"/></svg>',
+};
+
 async function loadOverview() {
   const [visits, results] = await Promise.all([
     api('visits?select=created_at,subject,grade&order=created_at.desc&limit=2000'),
     api('results?select=*&order=created_at.desc&limit=500'),
   ]);
+  allResults = results;
   const today = dayKey(new Date());
-  const week = Date.now() - 7 * 864e5;
-  const weekVisits = visits.filter(v => new Date(v.created_at).getTime() >= week).length;
-  const todayVisits = visits.filter(v => dayKey(v.created_at) === today).length;
+  const yKey = dayKey(new Date(Date.now() - 864e5));
+  const week = Date.now() - 7 * 864e5, prevWeek = Date.now() - 14 * 864e5;
+  const todayV = visits.filter(v => dayKey(v.created_at) === today).length;
+  const yV = visits.filter(v => dayKey(v.created_at) === yKey).length;
+  const weekV = visits.filter(v => new Date(v.created_at).getTime() >= week).length;
+  const prevV = visits.filter(v => { const t = new Date(v.created_at).getTime(); return t >= prevWeek && t < week; }).length;
+  const dToday = yV ? Math.round((todayV - yV) / yV * 100) : (todayV ? 100 : 0);
+  const dWeek = prevV ? Math.round((weekV - prevV) / prevV * 100) : (weekV ? 100 : 0);
+  const up = (n) => `<span class="badge ${n >= 0 ? 'up' : 'mute'}" dir="ltr">${n >= 0 ? '▲' : '▼'} ${num(Math.abs(n))}%</span>`;
 
   $('kpis').innerHTML = `
-    <div class="kpi"><b>${todayVisits}</b><span>زيارات النهارده</span></div>
-    <div class="kpi"><b>${weekVisits}</b><span>آخر 7 أيام</span></div>
-    <div class="kpi"><b>${visits.length}</b><span>إجمالي الزيارات</span></div>
-    <div class="kpi"><b>${results.length}</b><span>امتحانات مكتملة</span></div>`;
+    <div class="kpi"><div class="t"><span>زيارات النهاردة</span><span class="ic blue">${IC.eye}</span></div><b>${num(todayV)}</b>${up(dToday)}</div>
+    <div class="kpi"><div class="t"><span>آخر 7 أيام</span><span class="ic purple">${IC.bars}</span></div><b>${num(weekV)}</b>${up(dWeek)}</div>
+    <div class="kpi"><div class="t"><span>إجمالي الزيارات</span><span class="ic green">${IC.users}</span></div><b>${num(visits.length)}</b><span class="badge flat">منذ الإطلاق</span></div>
+    <div class="kpi"><div class="t"><span>امتحانات مكتملة</span><span class="ic orange">${IC.clip}</span></div><b>${num(results.length)}</b><span class="badge mute">${results.length ? num(results.length) + ' نتيجة' : 'لا نتائج بعد'}</span></div>`;
 
-  // آخر 7 أيام
+  // ---- رسم آخر 7 أيام ----
   const days = [];
   for (let i = 6; i >= 0; i--) {
     const d = new Date(Date.now() - i * 864e5);
-    days.push({ key: dayKey(d), label: d.toLocaleDateString('ar-EG', { weekday: 'short' }), n: 0 });
+    days.push({ key: dayKey(d), label: d.toLocaleDateString('ar-EG', { weekday: 'long' }), n: 0 });
   }
   visits.forEach(v => { const k = dayKey(v.created_at); const d = days.find(x => x.key === k); if (d) d.n++; });
   const max = Math.max(1, ...days.map(d => d.n));
-  $('bars').innerHTML = days.map(d => `
-    <div class="bar"><em>${d.n}</em><i style="height:${Math.max(4, (d.n / max) * 100)}%"></i><span>${d.label}</span></div>`).join('');
+  const top = Math.max(...days.map(d => d.n));
+  const topIdx = days.map(d => d.n).lastIndexOf(top);
+  const ticks = [...new Set([max, Math.round(max * 2 / 3), Math.round(max / 3), 0])];
+  $('yaxis').innerHTML = ticks.map(v => `<span>${num(v)}</span>`).join('');
+  $('bars').innerHTML = days.map((d, i) => {
+    const h = Math.max(2, (d.n / max) * 100);
+    const tip = (i === topIdx && d.n > 0) ? `<span class="tip">${num(d.n)} زيارة</span>` : '';
+    return `<div class="col"><div class="bar${d.n ? '' : ' zero'}" style="height:${h}%">${tip}</div><span>${d.label}</span></div>`;
+  }).join('');
 
-  // حسب المادة
-  const bySubject = {};
-  results.forEach(r => { const k = sName(r.subject) || 'غير محدد'; bySubject[k] = (bySubject[k] || 0) + 1; });
-  const totalR = results.length || 1;
-  const subjRows = Object.entries(bySubject).sort((a, b) => b[1] - a[1]);
-  $('bySubject').innerHTML = subjRows.length
-    ? subjRows.map(([k, n]) => `<div style="display:flex;align-items:center;gap:8px;margin:6px 0">
-        <span style="width:110px;font-size:12px;font-weight:700">${esc(k)}</span>
-        <span style="flex:1;background:#eef4fd;border-radius:8px;height:10px;overflow:hidden"><span style="display:block;height:100%;width:${(n / totalR) * 100}%;background:linear-gradient(90deg,#2563eb,#10b981)"></span></span>
-        <b style="font-size:12px">${n}</b></div>`).join('')
-    : '<p class="note">لسه مفيش نتايج متسجلة.</p>';
+  // ---- دونات المواد ----
+  const counts = SUBJECTS.map(([id, name]) => ({ id, name, n: results.filter(r => r.subject === name || r.subject === id).length }));
+  const totalR = results.length;
+  const withData = counts.filter(c => c.n > 0);
+  const R = 58, C = 2 * Math.PI * R;
+  let off = 0, segs = '';
+  if (totalR === 0) {
+    segs = `<circle cx="70" cy="70" r="${R}" fill="none" stroke="#e6eefb" stroke-width="18"/>`;
+  } else {
+    withData.forEach(c => {
+      const len = (c.n / totalR) * C;
+      segs += `<circle cx="70" cy="70" r="${R}" fill="none" stroke="${sColor(c.id)[1]}" stroke-width="18" stroke-dasharray="${len} ${C - len}" stroke-dashoffset="${-off}" stroke-linecap="butt"/>`;
+      off += len;
+    });
+  }
+  $('donut').innerHTML = segs;
+  $('donutN').textContent = num(totalR);
+  const legendRows = (totalR ? withData : counts.slice(0, 5));
+  $('legend').innerHTML = legendRows.map(c => `<div><span><i style="background:${sColor(c.id)[1]}"></i>${esc(c.name)}</span><b>${num(c.n)}</b></div>`).join('');
+  $('donutHint').innerHTML = totalR
+    ? `${IC.info}<span>أكثر مادة فيها امتحانات: <b>${esc(withData.sort((a, b) => b.n - a.n)[0].name)}</b> — إجمالي ${num(totalR)} امتحان مكتمل.</span>`
+    : `${IC.info}<span>لا توجد امتحانات مكتملة بعد — ستظهر النتائج هنا فور إكمال الطلاب للامتحانات.</span>`;
 
-  $('lastResults').innerHTML = results.length ? tableResults(results.slice(0, 10)) : '<p class="note">لسه مفيش امتحانات خلصت.</p>';
+  // ---- آخر النتائج ----
+  $('lastResults').innerHTML = (results.length ? tableResults(results.slice(0, 5)) : emptyBox('لا توجد نتائج بعد', 'عند تسجيل الطلاب لنتائج جديدة ستظهر هنا مباشرة'))
+    + `<div style="display:flex;justify-content:flex-start;margin-top:8px"><a href="#" class="chip" id="goResults2">عرض الكل ←</a></div>`;
+  const g2 = $('goResults2');
+  if (g2) g2.addEventListener('click', (e) => { e.preventDefault(); document.querySelector('.tab[data-tab="results"]').click(); });
+}
+
+function emptyBox(t, s) {
+  return `<div class="empty"><div class="eic"><svg viewBox="0 0 24 24"><path d="M19 3h-4.18A3 3 0 0 0 12 1a3 3 0 0 0-2.82 2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/></svg></div><b>${esc(t)}</b><span>${esc(s)}</span></div>`;
 }
 
 function tableResults(rows) {
-  return `<table><thead><tr><th>التاريخ</th><th>الاسم</th><th>الصف</th><th>المادة</th><th>الامتحان</th><th>النتيجة</th><th>%</th></tr></thead><tbody>` +
-    rows.map(r => {
-      const pct = r.total ? Math.round((r.score / r.total) * 100) : 0;
-      const cls = pct >= 70 ? 'good' : pct >= 50 ? 'mid' : 'bad';
-      return `<tr><td>${esc(fmtDate(r.created_at))}</td><td>${esc(r.name || '—')}</td><td>${esc(gName(r.grade) || r.grade || '')}</td><td>${esc(sName(r.subject) || r.subject || '')}</td><td>${esc(r.exam || '')}</td><td>${r.score}/${r.total}</td><td><span class="pill ${cls}">${pct}%</span></td></tr>`;
-    }).join('') + '</tbody></table>';
+  const head = `<thead><tr><th>الطالب</th><th>السنة</th><th>المادة</th><th>الامتحان</th><th>النتيجة</th><th>النسبة %</th><th>الوقت</th></tr></thead>`;
+  const body = rows.map(r => {
+    const p = pctOf(r), c = sColor(SUBJECTS.find(s => s[1] === r.subject)?.[0] || 'x');
+    return `<tr>
+      <td><div class="who"><span class="av" style="background:${avColor(r.name)}">${esc(initials(r.name))}</span><span>${esc(r.name || 'طالب')}<small>طالب</small></span></div></td>
+      <td>${esc(gName(r.grade) || r.grade || '—')}</td>
+      <td><span class="sub" style="background:${c[0]};color:${c[1]}">${esc(r.subject || '—')}</span></td>
+      <td>${esc(r.exam || '—')}</td>
+      <td dir="ltr" style="text-align:right"><b>${num(r.score)}</b> / ${num(r.total)}</td>
+      <td><div class="pctbar"><i><b style="width:${p}%;background:${pctColor(p)}"></b></i><em dir="ltr" style="color:${pctColor(p)}">${num(p)}%</em></div></td>
+      <td class="time">${IC.clock} ${esc(relTime(r.created_at))}</td>
+    </tr>`;
+  }).join('');
+  return `<div class="tblwrap"><table>${head}<tbody>${body}</tbody></table></div>`;
 }
 
-/* ---------- النتايج ---------- */
-async function loadResults() {
+/* ================= النتائج ================= */
+function filteredResults() {
+  const term = ($('rSearch').value || '').trim().toLowerCase();
   const g = $('rGrade').value, s = $('rSubject').value;
-  let q = 'results?select=*&order=created_at.desc&limit=300';
-  if (g) q += `&grade=eq.${g}`;
-  if (s) q += `&subject=eq.${s}`;
-  const rows = await api(q);
-  const avg = rows.length ? Math.round(rows.reduce((a, r) => a + (r.total ? r.score / r.total : 0), 0) / rows.length * 100) : 0;
-  const best = rows.reduce((m, r) => Math.max(m, r.total ? Math.round(r.score / r.total * 100) : 0), 0);
-  $('resKpis').innerHTML = `
-    <div class="kpi"><b>${rows.length}</b><span>امتحانات</span></div>
-    <div class="kpi"><b>${avg}%</b><span>متوسط النتايج</span></div>
-    <div class="kpi"><b>${best}%</b><span>أعلى نتيجة</span></div>`;
-  $('resTable').innerHTML = rows.length ? tableResults(rows) : '<p class="note">مفيش نتايج في الاختيار ده.</p>';
+  return allResults.filter(r => {
+    if (g && r.grade !== gName(g)) return false;
+    if (s && r.subject !== sName(s)) return false;
+    if (!term) return true;
+    return [r.name, r.subject, r.exam, r.grade].some(v => String(v || '').toLowerCase().includes(term));
+  });
 }
 
-/* ---------- الأسئلة ---------- */
+function renderResults() {
+  const rows = filteredResults();
+  const per = 5, pages = Math.max(1, Math.ceil(rows.length / per));
+  if (page > pages) page = pages;
+  const slice = rows.slice((page - 1) * per, page * per);
+  $('resTable').innerHTML = slice.length ? tableResults(slice) : emptyBox('لا توجد نتائج', 'جرب تغيّر البحث أو الفلتر، أو استنى لحد ما الطلاب يخلصوا امتحانات');
+  $('resCount').textContent = rows.length ? `عرض ${num(Math.min(slice.length, per))} من ${num(rows.length)} نتيجة` : '';
+  const btns = [];
+  for (let i = 1; i <= pages; i++) btns.push(`<button class="tab ${i === page ? 'on' : ''}" data-page="${i}" style="padding:6px 12px">${num(i)}</button>`);
+  $('pager').innerHTML = pages > 1 ? `<button class="tab" data-page="${Math.max(1, page - 1)}" style="padding:6px 10px">‹</button>` + btns.join('') + `<button class="tab" data-page="${Math.min(pages, page + 1)}" style="padding:6px 10px">›</button>` : '';
+  $('pager').querySelectorAll('[data-page]').forEach(b => b.addEventListener('click', () => { page = Number(b.dataset.page); renderResults(); }));
+}
+
+async function loadResults() {
+  $('resTable').innerHTML = '<p class="note">بيتم التحميل…</p>';
+  allResults = await api('results?select=*&order=created_at.desc&limit=500');
+  page = 1;
+  renderResults();
+}
+
+/* ================= الأسئلة ================= */
 async function loadQuestions() {
   const g = $('qGrade').value, s = $('qSubject').value, e = $('qExam').value, t = $('qTerm').value;
-  const rows = await api(`questions?select=*&grade=eq.${g}&subject=eq.${s}&exam=eq.${e}&term=eq.${t}&order=id.asc`);
-  $('qList').innerHTML = rows.length ? rows.map(r => `
-    <div class="qitem">
-      <b>${esc(r.q)}</b>
-      <ol>${(r.options || []).map((o, i) => `<li${i === r.answer ? ' style="color:#047857;font-weight:800"' : ''}>${esc(o)}</li>`).join('')}</ol>
+  $('qList').innerHTML = '<p class="note">بيتم التحميل…</p>';
+  qRows = await api(`questions?select=*&grade=eq.${g}&subject=eq.${s}&exam=eq.${e}&term=eq.${t}&order=id.asc`);
+  renderQuestions();
+}
+
+function renderQuestions() {
+  const term = ($('qSearch').value || '').trim().toLowerCase();
+  const rows = term ? qRows.filter(r => String(r.q || '').toLowerCase().includes(term)) : qRows;
+  $('qCount').textContent = num(qRows.length);
+  $('qList').innerHTML = rows.length ? rows.map((r, i) => {
+    const c = sColor($('qSubject').value);
+    const letters = ['أ', 'ب', 'ج', 'د'];
+    return `<div class="qitem">
+      <span class="num">${num(i + 1)}</span>
+      <div class="body">
+        <div class="qt">${esc(r.q)}</div>
+        <div class="tags">
+          <span class="tag" style="background:${c[0]};color:${c[1]}">${esc(sName(r.subject))}</span>
+          <span class="tag">${esc(gName(r.grade))}</span>
+          <span class="tag">امتحان ${num(r.exam)}</span>
+          <span class="tag">الترم ${r.term === 2 ? 'الثاني' : 'الأول'}</span>
+        </div>
+        <div class="tags" style="margin-top:6px">
+          ${(r.options || []).map((o, k) => `<span class="tag ${k === r.answer ? 'ok' : ''}">${k === r.answer ? '✓ ' : ''}${letters[k] || k + 1}) ${esc(o)}</span>`).join('')}
+        </div>
+      </div>
       <div class="acts">
         <button class="btn ghost small" data-edit="${r.id}">تعديل</button>
-        <button class="btn red small" data-del="${r.id}">حذف</button>
+        <button class="btn danger small" data-del="${r.id}">حذف</button>
       </div>
-    </div>`).join('') : '<p class="note">مفيش أسئلة مضافة للمادة دي. الطلبة بياخدوا الأسئلة الأصلية بتاعة الموقع.</p>';
-  window.__qrows = rows;
+    </div>`;
+  }).join('') : `<div class="empty"><b>مفيش أسئلة هنا</b><span>لو حذفت كل أسئلة امتحان، الطلبة بيرجعوا ياخدوا أسئلة الموقع الأصلية تلقائيًا.</span></div>`;
+
+  $('qList').querySelectorAll('[data-edit]').forEach(b => b.addEventListener('click', () => startEdit(Number(b.dataset.edit))));
+  $('qList').querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', () => delQuestion(Number(b.dataset.del))));
 }
 
+function startEdit(id) {
+  const r = qRows.find(x => x.id === id);
+  if (!r) return;
+  editingId = id;
+  $('fQ').value = r.q; $('fQcount').textContent = `${r.q.length} / 500`;
+  const o = r.options || [];
+  ['fA', 'fB', 'fC', 'fD'].forEach((k, i) => { $(k).value = o[i] || ''; });
+  $('fAns').value = String(r.answer || 0);
+  $('qFormTitle').textContent = 'تعديل سؤال';
+  $('saveQ').innerHTML = 'حفظ التعديل';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function resetForm() {
+  editingId = null;
+  $('fQ').value = ''; $('fQcount').textContent = '0 / 500';
+  ['fA', 'fB', 'fC', 'fD'].forEach(k => { $(k).value = ''; });
+  $('fAns').value = '0';
+  $('qFormTitle').textContent = 'إضافة سؤال جديد';
+  $('saveQ').innerHTML = 'إضافة السؤال';
+  $('qMsg').textContent = '';
+}
+
+async function delQuestion(id) {
+  if (!confirm('متأكد إنك عايز تحذف السؤال ده؟')) return;
+  try { await api(`questions?id=eq.${id}`, { method: 'DELETE', headers: { Prefer: 'return=minimal' } }); await loadQuestions(); }
+  catch (e) { $('qMsg').className = 'msg err'; $('qMsg').textContent = e.message; }
+}
+
+/* ================= التشغيل ================= */
 function fillSelects() {
-  const opts = (arr) => arr.map(([id, n]) => `<option value="${id}">${n}</option>`).join('');
-  $('rGrade').innerHTML = '<option value="">كل الصفوف</option>' + opts(GRADES);
-  $('rSubject').innerHTML = '<option value="">كل المواد</option>' + opts(SUBJECTS);
-  $('qGrade').innerHTML = opts(GRADES);
-  $('qSubject').innerHTML = opts(SUBJECTS);
-  $('qExam').innerHTML = [1, 2, 3, 4, 5].map(n => `<option value="${n}">امتحان ${n}</option>`).join('');
+  const gOpts = GRADES.map(([id, n]) => `<option value="${id}">${n}</option>`).join('');
+  const sOpts = SUBJECTS.map(([id, n]) => `<option value="${id}">${n}</option>`).join('');
+  $('qGrade').innerHTML = gOpts; $('qSubject').innerHTML = sOpts;
+  $('qExam').innerHTML = [1, 2, 3, 4, 5].map(i => `<option value="${i}">امتحان ${i}</option>`).join('');
+  $('rGrade').innerHTML = '<option value="">كل الصفوف</option>' + gOpts;
+  $('rSubject').innerHTML = '<option value="">كل المواد</option>' + sOpts;
 }
 
-/* ---------- الأحداث ---------- */
 function showApp() {
   $('login').classList.add('hidden');
   $('app').classList.remove('hidden');
   $('who').textContent = session?.email || '';
-  loadOverview().catch(err => console.error(err));
+  loadOverview().catch(e => console.error(e));
 }
 
-$('loginBtn').addEventListener('click', async () => {
-  $('loginMsg').textContent = '';
-  try {
-    await signIn($('email').value.trim(), $('password').value);
-    showApp();
-  } catch (e) { $('loginMsg').textContent = e.message; }
-});
-
-$('logoutBtn').addEventListener('click', () => { saveSession(null); location.reload(); });
-
-document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
-  document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x === t));
-  ['overview', 'results', 'questions'].forEach(k => $('tab-' + k).classList.toggle('hidden', k !== t.dataset.tab));
-  if (t.dataset.tab === 'overview') loadOverview();
-  if (t.dataset.tab === 'results') loadResults();
-  if (t.dataset.tab === 'questions') loadQuestions();
-}));
-
-['rGrade', 'rSubject'].forEach(id => $(id).addEventListener('change', loadResults));
-['qGrade', 'qSubject', 'qExam', 'qTerm'].forEach(id => $(id).addEventListener('change', () => { editingId = null; resetForm(); loadQuestions(); }));
-
-$('qList').addEventListener('click', async (e) => {
-  const edit = e.target.dataset?.edit, del = e.target.dataset?.del;
-  if (edit) {
-    const r = (window.__qrows || []).find(x => String(x.id) === edit);
-    if (!r) return;
-    editingId = r.id;
-    $('fQ').value = r.q;
-    $('fA').value = r.options?.[0] || ''; $('fB').value = r.options?.[1] || '';
-    $('fC').value = r.options?.[2] || ''; $('fD').value = r.options?.[3] || '';
-    $('fAns').value = String(r.answer ?? 0);
-    $('qFormTitle').textContent = 'تعديل سؤال';
-    $('fQ').scrollIntoView({ behavior: 'smooth', block: 'center' });
-  }
-  if (del && confirm('متأكد إنك عايز تحذف السؤال ده؟')) {
-    try {
-      await api(`questions?id=eq.${del}`, { method: 'DELETE', headers: { Prefer: 'return=minimal' } });
-      $('qMsg').className = 'msg ok'; $('qMsg').textContent = 'اتحذف.';
-      loadQuestions();
-    } catch (err) { $('qMsg').className = 'msg err'; $('qMsg').textContent = err.message; }
-  }
-});
-
-function resetForm() {
-  editingId = null;
-  ['fQ', 'fA', 'fB', 'fC', 'fD'].forEach(id => $(id).value = '');
-  $('fAns').value = '0';
-  $('qFormTitle').textContent = 'إضافة سؤال جديد';
-}
+['qGrade', 'qSubject', 'qExam', 'qTerm'].forEach(id => $(id).addEventListener('change', () => { resetForm(); loadQuestions(); }));
+$('qSearch').addEventListener('input', renderQuestions);
+$('qReload').addEventListener('click', loadQuestions);
+$('fQ').addEventListener('input', () => { $('fQcount').textContent = `${$('fQ').value.length} / 500`; });
 $('cancelQ').addEventListener('click', resetForm);
 
 $('saveQ').addEventListener('click', async () => {
   const q = $('fQ').value.trim();
   const options = ['fA', 'fB', 'fC', 'fD'].map(id => $(id).value.trim());
-  const answer = Number($('fAns').value);
   if (!q || options.some(o => !o)) { $('qMsg').className = 'msg err'; $('qMsg').textContent = 'اكتب السؤال و4 اختيارات.'; return; }
-  const row = { grade: $('qGrade').value, subject: $('qSubject').value, exam: Number($('qExam').value), term: Number($('qTerm').value), q, options, answer, active: true };
+  const row = { grade: $('qGrade').value, subject: $('qSubject').value, exam: Number($('qExam').value), term: Number($('qTerm').value), q, options, answer: Number($('fAns').value), active: true };
   try {
     if (editingId) await api(`questions?id=eq.${editingId}`, { method: 'PATCH', headers: { Prefer: 'return=minimal' }, body: JSON.stringify(row) });
     else await api('questions', { method: 'POST', headers: { Prefer: 'return=minimal' }, body: JSON.stringify(row) });
     $('qMsg').className = 'msg ok'; $('qMsg').textContent = editingId ? 'اتعدّل.' : 'اتضاف.';
-    resetForm();
-    loadQuestions();
-  } catch (err) { $('qMsg').className = 'msg err'; $('qMsg').textContent = err.message; }
+    resetForm(); await loadQuestions();
+  } catch (e) { $('qMsg').className = 'msg err'; $('qMsg').textContent = e.message; }
 });
 
+['rSearch', 'rGrade', 'rSubject'].forEach(id => $(id).addEventListener(id === 'rSearch' ? 'input' : 'change', () => { page = 1; renderResults(); }));
+$('refreshResults').addEventListener('click', () => loadResults().catch(e => { $('resTable').innerHTML = `<p class="note">${esc(e.message)}</p>`; }));
+$('clearResults').addEventListener('click', async () => {
+  if (!confirm('هتمسح كل النتائج المسجلة نهائيًا. متأكد؟')) return;
+  try { await api('results?created_at=gte.2000-01-01', { method: 'DELETE', headers: { Prefer: 'return=minimal' } }); await loadResults(); await loadOverview(); }
+  catch (e) { alert(e.message); }
+});
 
-/* ---------- لينكات سريعة ---------- */
+document.querySelectorAll('.tab[data-tab]').forEach(t => t.addEventListener('click', () => {
+  const k = t.dataset.tab;
+  document.querySelectorAll('.tab[data-tab]').forEach(x => x.classList.toggle('on', x === t));
+  ['overview', 'results', 'questions'].forEach(id => $('tab-' + id).classList.toggle('hidden', id !== k));
+  if (k === 'overview') loadOverview().catch(e => console.error(e));
+  if (k === 'results') loadResults().catch(e => console.error(e));
+  if (k === 'questions') loadQuestions().catch(e => console.error(e));
+}));
+
 $('copySite').addEventListener('click', async () => {
   const url = 'https://youzertaleemi.github.io/';
   const btn = $('copySite');
   try { await navigator.clipboard.writeText(url); }
   catch { const t = document.createElement('textarea'); t.value = url; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
-  btn.classList.add('done');
   const old = btn.innerHTML;
-  btn.innerHTML = '<span class="ic">✅</span> اتنسخ: ' + url;
-  setTimeout(() => { btn.classList.remove('done'); btn.innerHTML = old; }, 2200);
+  btn.classList.add('done'); btn.innerHTML = '✅ اتنسخ: ' + url;
+  setTimeout(() => { btn.classList.remove('done'); btn.innerHTML = old; }, 2400);
 });
 
-/* ---------- البداية ---------- */
+$('loginBtn').addEventListener('click', async () => {
+  const email = $('email').value.trim(), pass = $('password').value;
+  $('loginMsg').className = 'msg'; $('loginMsg').textContent = 'بيدخل…';
+  try { await signIn(email, pass); $('loginMsg').textContent = ''; showApp(); }
+  catch (e) { $('loginMsg').className = 'msg err'; $('loginMsg').textContent = e.message; }
+});
+$('password').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('loginBtn').click(); });
+$('logoutBtn').addEventListener('click', () => { saveSession(null); location.reload(); });
+
 fillSelects();
 loadSession();
 if (session?.access_token) showApp();

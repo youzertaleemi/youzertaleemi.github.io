@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>لوحة تحكم يوزر تعليمي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+:root{--blue:#2563eb;--green:#10b981;--ink:#1f2b52;--ink2:#55648a;--line:#e4edfb}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo','Segoe UI',Tahoma,sans-serif;color:var(--ink);background:linear-gradient(180deg,#eaf4ff,#f7fbff 60%,#fff);min-height:100vh;direction:rtl}
+a{color:var(--blue)}
+.hidden{display:none !important}
+.wrap{max-width:980px;margin:0 auto;padding:14px}
+.head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.brand{display:flex;align-items:center;gap:8px}
+.brand b{font-size:20px;color:var(--blue);font-weight:900}
+.brand i{font-size:20px;color:var(--green);font-weight:900;font-style:normal}
+.tag{font-size:11px;color:var(--ink2);margin:0 2px 10px}
+.card{background:#fff;border:1px solid #eef4fd;border-radius:20px;padding:14px;box-shadow:0 14px 34px rgba(37,99,235,.1);margin-bottom:12px}
+.btn{border:0;border-radius:12px;padding:10px 16px;font:inherit;font-weight:800;cursor:pointer;background:linear-gradient(90deg,#2563eb,#10b981);color:#fff}
+.btn.ghost{background:#fff;color:var(--ink2);border:1.5px solid var(--line)}
+.btn.small{padding:7px 11px;font-size:12px;border-radius:10px}
+.btn.red{background:#ef4444}
+input,select,textarea{width:100%;font:inherit;font-size:14px;padding:10px 12px;border:1.5px solid #dbe6f5;border-radius:12px;background:#fff;color:var(--ink)}
+textarea{min-height:70px;resize:vertical}
+label{display:block;font-size:12.5px;font-weight:800;margin:8px 2px 4px}
+.tabs{display:flex;gap:8px;margin:10px 0}
+.tab{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:8px 16px;font:inherit;font-size:13px;font-weight:800;color:var(--ink2);cursor:pointer}
+.tab.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.kpi{background:#f8fbff;border:1px solid #e6eefb;border-radius:16px;padding:12px;text-align:center}
+.kpi b{display:block;font-size:26px;color:var(--blue)}
+.kpi span{font-size:11.5px;color:var(--ink2);font-weight:700}
+.bars{display:flex;align-items:flex-end;gap:8px;height:140px;margin-top:12px}
+.bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}
+.bar i{display:block;width:100%;border-radius:8px 8px 4px 4px;background:linear-gradient(180deg,#60a5fa,#2563eb);min-height:4px}
+.bar span{font-size:10px;color:var(--ink2)}
+.bar em{font-size:11px;font-style:normal;font-weight:800;color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{padding:8px 6px;text-align:right;border-bottom:1px solid #eef4fd}
+th{font-size:11px;color:var(--ink2);font-weight:800;background:#f8fbff}
+.pill{display:inline-block;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:800}
+.pill.good{background:#dcfce7;color:#047857}
+.pill.mid{background:#fef3c7;color:#b45309}
+.pill.bad{background:#fee2e2;color:#b91c1c}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row>*{flex:1 1 140px}
+.qitem{border:1px solid #eef4fd;border-radius:14px;padding:10px;margin-bottom:8px;background:#f9fbff}
+.qitem b{display:block;font-size:13.5px;margin-bottom:4px}
+.qitem ol{margin:4px 18px 6px 0;padding:0;font-size:12px;color:var(--ink2)}
+.qitem .acts{display:flex;gap:6px}
+.msg{font-size:12.5px;font-weight:800;margin:8px 2px}
+.msg.err{color:#b91c1c}
+.msg.ok{color:#047857}
+.login-box{max-width:380px;margin:60px auto;background:#fff;border-radius:22px;padding:20px;box-shadow:0 20px 50px rgba(37,99,235,.16);border:1px solid #eef4fd}
+.login-box h1{font-size:20px;margin:0 0 4px}
+.login-box p{font-size:12px;color:var(--ink2);margin:0 0 12px}
+.note{font-size:11px;color:#94a3b8;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div id="login" class="login-box">
+    <h1>لوحة تحكم يوزر تعليمي</h1>
+    <p>الدخول لصاحب الموقع بس.</p>
+    <label for="email">الإيميل</label>
+    <input id="email" type="email" autocomplete="username" placeholder="you@example.com" />
+    <label for="password">الباسورد</label>
+    <input id="password" type="password" autocomplete="current-password" placeholder="••••••••" />
+    <div class="msg err" id="loginMsg"></div>
+    <button class="btn" id="loginBtn" style="width:100%;margin-top:10px">دخول</button>
+    <p class="note" style="margin-top:12px">الباسورد محفوظ في الـ Vault بتاع Instinct.</p>
+  </div>
+
+  <div id="app" class="hidden">
+    <div class="head">
+      <div class="brand"><b>يوزر</b> <i>تعليمي</i></div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <span id="who" class="tag" style="margin:0"></span>
+        <button class="btn ghost small" id="logoutBtn">خروج</button>
+      </div>
+    </div>
+    <p class="tag">لوحة التحكم — الزوار والنتايج والأسئلة</p>
+
+    <div class="tabs">
+      <button class="tab on" data-tab="overview">نظرة عامة</button>
+      <button class="tab" data-tab="results">النتايج</button>
+      <button class="tab" data-tab="questions">الأسئلة</button>
+    </div>
+
+    <section id="tab-overview">
+      <div class="card">
+        <div class="kpis" id="kpis"></div>
+        <h3 style="font-size:14px;margin:16px 0 0">الزيارات آخر 7 أيام</h3>
+        <div class="bars" id="bars"></div>
+      </div>
+      <div class="card">
+        <h3 style="font-size:14px;margin:0 0 8px">الزيارات حسب المادة</h3>
+        <div id="bySubject"></div>
+      </div>
+      <div class="card">
+        <h3 style="font-size:14px;margin:0 0 8px">آخر النتايج</h3>
+        <div id="lastResults"></div>
+      </div>
+    </section>
+
+    <section id="tab-results" class="hidden">
+      <div class="card">
+        <div class="row">
+          <div><label for="rGrade">الصف</label><select id="rGrade"></select></div>
+          <div><label for="rSubject">المادة</label><select id="rSubject"></select></div>
+        </div>
+        <div class="kpis" id="resKpis" style="margin-top:12px"></div>
+        <div id="resTable" style="margin-top:12px"></div>
+      </div>
+    </section>
+
+    <section id="tab-questions" class="hidden">
+      <div class="card">
+        <div class="row">
+          <div><label for="qGrade">الصف</label><select id="qGrade"></select></div>
+          <div><label for="qSubject">المادة</label><select id="qSubject"></select></div>
+          <div><label for="qExam">الامتحان</label><select id="qExam"></select></div>
+        </div>
+        <div class="msg" id="qMsg"></div>
+        <div id="qList"></div>
+      </div>
+      <div class="card">
+        <h3 style="font-size:14px;margin:0 0 8px" id="qFormTitle">إضافة سؤال جديد</h3>
+        <label for="fQ">السؤال</label>
+        <textarea id="fQ" placeholder="نص السؤال"></textarea>
+        <div class="row" style="margin-top:6px">
+          <div><label for="fA">اختيار أ</label><input id="fA" /></div>
+          <div><label for="fB">اختيار ب</label><input id="fB" /></div>
+        </div>
+        <div class="row" style="margin-top:6px">
+          <div><label for="fC">اختيار ج</label><input id="fC" /></div>
+          <div><label for="fD">اختيار د</label><input id="fD" /></div>
+        </div>
+        <label for="fAns">الإجابة الصح</label>
+        <select id="fAns"><option value="0">أ</option><option value="1">ب</option><option value="2">ج</option><option value="3">د</option></select>
+        <div style="display:flex;gap:8px;margin-top:12px">
+          <button class="btn" id="saveQ">حفظ السؤال</button>
+          <button class="btn ghost" id="cancelQ">إلغاء التعديل</button>
+        </div>
+        <p class="note">السؤال اللي تضيفه هنا بيظهر للطلبة في نفس الامتحان بدل الأسئلة القديمة للمادة دي (لو أضفت سؤال واحد على الأقل).</p>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script>
+const SUPA_URL = 'https://rdromfivfdychesprzbq.supabase.co';
+const SUPA_KEY = 'sb_publishable_2ugKsq9KBnlQgM-lxapGbQ_oxRCvYs5';
+const GRADES = [['g1','الصف الأول الابتدائي'],['g2','الصف الثاني الابتدائي'],['g3','الصف الثالث الابتدائي'],['g4','الصف الرابع الابتدائي'],['g5','الصف الخامس الابتدائي'],['g6','الصف السادس الابتدائي'],['p1','الصف الأول الإعدادي'],['p2','الصف الثاني الإعدادي'],['p3','الصف الثالث الإعدادي']];
+const SUBJECTS = [['ar','اللغة العربية'],['math','الرياضيات'],['en','اللغة الإنجليزية'],['rel','الدين'],['ict','تكنولوجيا ومعلومات'],['sci','العلوم'],['soc','الدراسات الاجتماعية']];
+const gName = (id) => (GRADES.find(g => g[0] === id) || [, id])[1];
+const sName = (id) => (SUBJECTS.find(s => s[0] === id) || [, id])[1];
+const SESSION_KEY = 'yz_admin_session';
+let session = null;
+let editingId = null;
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+function loadSession() {
+  try { session = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null'); } catch { session = null; }
+}
+function saveSession(s) {
+  session = s;
+  try { if (s) localStorage.setItem(SESSION_KEY, JSON.stringify(s)); else localStorage.removeItem(SESSION_KEY); } catch {}
+}
+
+async function signIn(email, password) {
+  const res = await fetch(`${SUPA_URL}/auth/v1/token?grant_type=password`, {
+    method: 'POST',
+    headers: { apikey: SUPA_KEY, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email, password }),
+  });
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error_description || data.msg || 'بيانات الدخول غلط');
+  saveSession({ access_token: data.access_token, refresh_token: data.refresh_token, email: data.user?.email, at: Date.now() });
+  return data;
+}
+
+async function refreshSession() {
+  if (!session?.refresh_token) throw new Error('انتهت الجلسة');
+  const res = await fetch(`${SUPA_URL}/auth/v1/token?grant_type=refresh_token`, {
+    method: 'POST',
+    headers: { apikey: SUPA_KEY, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ refresh_token: session.refresh_token }),
+  });
+  const data = await res.json();
+  if (!res.ok) { saveSession(null); throw new Error('انتهت الجلسة'); }
+  saveSession({ access_token: data.access_token, refresh_token: data.refresh_token, email: data.user?.email, at: Date.now() });
+  return data.access_token;
+}
+
+async function api(path, opts = {}, retried = false) {
+  const res = await fetch(`${SUPA_URL}/rest/v1/${path}`, {
+    ...opts,
+    headers: {
+      apikey: SUPA_KEY,
+      Authorization: `Bearer ${session?.access_token || SUPA_KEY}`,
+      'Content-Type': 'application/json',
+      ...(opts.headers || {}),
+    },
+  });
+  if (res.status === 401 && !retried) { await refreshSession(); return api(path, opts, true); }
+  if (!res.ok) throw new Error(`خطأ ${res.status}: ${(await res.text()).slice(0, 120)}`);
+  if (res.status === 204) return null;
+  const txt = await res.text();
+  return txt ? JSON.parse(txt) : null;
+}
+
+function dayKey(d) { return new Date(d).toISOString().slice(0, 10); }
+function fmtDate(d) { return new Date(d).toLocaleDateString('ar-EG', { day: 'numeric', month: 'short' }) + ' ' + new Date(d).toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }); }
+
+/* ---------- نظرة عامة ---------- */
+async function loadOverview() {
+  const [visits, results] = await Promise.all([
+    api('visits?select=created_at,subject,grade&order=created_at.desc&limit=2000'),
+    api('results?select=*&order=created_at.desc&limit=500'),
+  ]);
+  const today = dayKey(new Date());
+  const week = Date.now() - 7 * 864e5;
+  const weekVisits = visits.filter(v => new Date(v.created_at).getTime() >= week).length;
+  const todayVisits = visits.filter(v => dayKey(v.created_at) === today).length;
+
+  $('kpis').innerHTML = `
+    <div class="kpi"><b>${todayVisits}</b><span>زيارات النهارده</span></div>
+    <div class="kpi"><b>${weekVisits}</b><span>آخر 7 أيام</span></div>
+    <div class="kpi"><b>${visits.length}</b><span>إجمالي الزيارات</span></div>
+    <div class="kpi"><b>${results.length}</b><span>امتحانات مكتملة</span></div>`;
+
+  // آخر 7 أيام
+  const days = [];
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date(Date.now() - i * 864e5);
+    days.push({ key: dayKey(d), label: d.toLocaleDateString('ar-EG', { weekday: 'short' }), n: 0 });
+  }
+  visits.forEach(v => { const k = dayKey(v.created_at); const d = days.find(x => x.key === k); if (d) d.n++; });
+  const max = Math.max(1, ...days.map(d => d.n));
+  $('bars').innerHTML = days.map(d => `
+    <div class="bar"><em>${d.n}</em><i style="height:${Math.max(4, (d.n / max) * 100)}%"></i><span>${d.label}</span></div>`).join('');
+
+  // حسب المادة
+  const bySubject = {};
+  results.forEach(r => { const k = sName(r.subject) || 'غير محدد'; bySubject[k] = (bySubject[k] || 0) + 1; });
+  const totalR = results.length || 1;
+  const subjRows = Object.entries(bySubject).sort((a, b) => b[1] - a[1]);
+  $('bySubject').innerHTML = subjRows.length
+    ? subjRows.map(([k, n]) => `<div style="display:flex;align-items:center;gap:8px;margin:6px 0">
+        <span style="width:110px;font-size:12px;font-weight:700">${esc(k)}</span>
+        <span style="flex:1;background:#eef4fd;border-radius:8px;height:10px;overflow:hidden"><span style="display:block;height:100%;width:${(n / totalR) * 100}%;background:linear-gradient(90deg,#2563eb,#10b981)"></span></span>
+        <b style="font-size:12px">${n}</b></div>`).join('')
+    : '<p class="note">لسه مفيش نتايج متسجلة.</p>';
+
+  $('lastResults').innerHTML = results.length ? tableResults(results.slice(0, 10)) : '<p class="note">لسه مفيش امتحانات خلصت.</p>';
+}
+
+function tableResults(rows) {
+  return `<table><thead><tr><th>التاريخ</th><th>الاسم</th><th>الصف</th><th>المادة</th><th>الامتحان</th><th>النتيجة</th><th>%</th></tr></thead><tbody>` +
+    rows.map(r => {
+      const pct = r.total ? Math.round((r.score / r.total) * 100) : 0;
+      const cls = pct >= 70 ? 'good' : pct >= 50 ? 'mid' : 'bad';
+      return `<tr><td>${esc(fmtDate(r.created_at))}</td><td>${esc(r.name || '—')}</td><td>${esc(gName(r.grade) || r.grade || '')}</td><td>${esc(sName(r.subject) || r.subject || '')}</td><td>${esc(r.exam || '')}</td><td>${r.score}/${r.total}</td><td><span class="pill ${cls}">${pct}%</span></td></tr>`;
+    }).join('') + '</tbody></table>';
+}
+
+/* ---------- النتايج ---------- */
+async function loadResults() {
+  const g = $('rGrade').value, s = $('rSubject').value;
+  let q = 'results?select=*&order=created_at.desc&limit=300';
+  if (g) q += `&grade=eq.${g}`;
+  if (s) q += `&subject=eq.${s}`;
+  const rows = await api(q);
+  const avg = rows.length ? Math.round(rows.reduce((a, r) => a + (r.total ? r.score / r.total : 0), 0) / rows.length * 100) : 0;
+  const best = rows.reduce((m, r) => Math.max(m, r.total ? Math.round(r.score / r.total * 100) : 0), 0);
+  $('resKpis').innerHTML = `
+    <div class="kpi"><b>${rows.length}</b><span>امتحانات</span></div>
+    <div class="kpi"><b>${avg}%</b><span>متوسط النتايج</span></div>
+    <div class="kpi"><b>${best}%</b><span>أعلى نتيجة</span></div>`;
+  $('resTable').innerHTML = rows.length ? tableResults(rows) : '<p class="note">مفيش نتايج في الاختيار ده.</p>';
+}
+
+/* ---------- الأسئلة ---------- */
+async function loadQuestions() {
+  const g = $('qGrade').value, s = $('qSubject').value, e = $('qExam').value;
+  const rows = await api(`questions?select=*&grade=eq.${g}&subject=eq.${s}&exam=eq.${e}&order=id.desc`);
+  $('qList').innerHTML = rows.length ? rows.map(r => `
+    <div class="qitem">
+      <b>${esc(r.q)}</b>
+      <ol>${(r.options || []).map((o, i) => `<li${i === r.answer ? ' style="color:#047857;font-weight:800"' : ''}>${esc(o)}</li>`).join('')}</ol>
+      <div class="acts">
+        <button class="btn ghost small" data-edit="${r.id}">تعديل</button>
+        <button class="btn red small" data-del="${r.id}">حذف</button>
+      </div>
+    </div>`).join('') : '<p class="note">مفيش أسئلة مضافة للمادة دي. الطلبة بياخدوا الأسئلة الأصلية بتاعة الموقع.</p>';
+  window.__qrows = rows;
+}
+
+function fillSelects() {
+  const opts = (arr) => arr.map(([id, n]) => `<option value="${id}">${n}</option>`).join('');
+  $('rGrade').innerHTML = '<option value="">كل الصفوف</option>' + opts(GRADES);
+  $('rSubject').innerHTML = '<option value="">كل المواد</option>' + opts(SUBJECTS);
+  $('qGrade').innerHTML = opts(GRADES);
+  $('qSubject').innerHTML = opts(SUBJECTS);
+  $('qExam').innerHTML = [1, 2, 3, 4, 5].map(n => `<option value="${n}">امتحان ${n}</option>`).join('');
+}
+
+/* ---------- الأحداث ---------- */
+function showApp() {
+  $('login').classList.add('hidden');
+  $('app').classList.remove('hidden');
+  $('who').textContent = session?.email || '';
+  loadOverview().catch(err => console.error(err));
+}
+
+$('loginBtn').addEventListener('click', async () => {
+  $('loginMsg').textContent = '';
+  try {
+    await signIn($('email').value.trim(), $('password').value);
+    showApp();
+  } catch (e) { $('loginMsg').textContent = e.message; }
+});
+
+$('logoutBtn').addEventListener('click', () => { saveSession(null); location.reload(); });
+
+document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
+  document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x === t));
+  ['overview', 'results', 'questions'].forEach(k => $('tab-' + k).classList.toggle('hidden', k !== t.dataset.tab));
+  if (t.dataset.tab === 'overview') loadOverview();
+  if (t.dataset.tab === 'results') loadResults();
+  if (t.dataset.tab === 'questions') loadQuestions();
+}));
+
+['rGrade', 'rSubject'].forEach(id => $(id).addEventListener('change', loadResults));
+['qGrade', 'qSubject', 'qExam'].forEach(id => $(id).addEventListener('change', () => { editingId = null; resetForm(); loadQuestions(); }));
+
+$('qList').addEventListener('click', async (e) => {
+  const edit = e.target.dataset?.edit, del = e.target.dataset?.del;
+  if (edit) {
+    const r = (window.__qrows || []).find(x => String(x.id) === edit);
+    if (!r) return;
+    editingId = r.id;
+    $('fQ').value = r.q;
+    $('fA').value = r.options?.[0] || ''; $('fB').value = r.options?.[1] || '';
+    $('fC').value = r.options?.[2] || ''; $('fD').value = r.options?.[3] || '';
+    $('fAns').value = String(r.answer ?? 0);
+    $('qFormTitle').textContent = 'تعديل سؤال';
+    $('fQ').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  if (del && confirm('متأكد إنك عايز تحذف السؤال ده؟')) {
+    try {
+      await api(`questions?id=eq.${del}`, { method: 'DELETE', headers: { Prefer: 'return=minimal' } });
+      $('qMsg').className = 'msg ok'; $('qMsg').textContent = 'اتحذف.';
+      loadQuestions();
+    } catch (err) { $('qMsg').className = 'msg err'; $('qMsg').textContent = err.message; }
+  }
+});
+
+function resetForm() {
+  editingId = null;
+  ['fQ', 'fA', 'fB', 'fC', 'fD'].forEach(id => $(id).value = '');
+  $('fAns').value = '0';
+  $('qFormTitle').textContent = 'إضافة سؤال جديد';
+}
+$('cancelQ').addEventListener('click', resetForm);
+
+$('saveQ').addEventListener('click', async () => {
+  const q = $('fQ').value.trim();
+  const options = ['fA', 'fB', 'fC', 'fD'].map(id => $(id).value.trim());
+  const answer = Number($('fAns').value);
+  if (!q || options.some(o => !o)) { $('qMsg').className = 'msg err'; $('qMsg').textContent = 'اكتب السؤال و4 اختيارات.'; return; }
+  const row = { grade: $('qGrade').value, subject: $('qSubject').value, exam: Number($('qExam').value), q, options, answer, active: true };
+  try {
+    if (editingId) await api(`questions?id=eq.${editingId}`, { method: 'PATCH', headers: { Prefer: 'return=minimal' }, body: JSON.stringify(row) });
+    else await api('questions', { method: 'POST', headers: { Prefer: 'return=minimal' }, body: JSON.stringify(row) });
+    $('qMsg').className = 'msg ok'; $('qMsg').textContent = editingId ? 'اتعدّل.' : 'اتضاف.';
+    resetForm();
+    loadQuestions();
+  } catch (err) { $('qMsg').className = 'msg err'; $('qMsg').textContent = err.message; }
+});
+
+/* ---------- البداية ---------- */
+fillSelects();
+loadSession();
+if (session?.access_token) showApp();
+</script>
+</body>
+</html>

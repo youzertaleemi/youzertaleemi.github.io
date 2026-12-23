@@ -125,6 +125,7 @@ th{font-size:11px;color:var(--ink2);font-weight:800;background:#f8fbff}
           <div><label for="qGrade">الصف</label><select id="qGrade"></select></div>
           <div><label for="qSubject">المادة</label><select id="qSubject"></select></div>
           <div><label for="qExam">الامتحان</label><select id="qExam"></select></div>
+          <div><label for="qTerm">الترم</label><select id="qTerm"><option value="1">الترم الأول</option><option value="2">الترم الثاني</option></select></div>
         </div>
         <div class="msg" id="qMsg"></div>
         <div id="qList"></div>
@@ -147,7 +148,7 @@ th{font-size:11px;color:var(--ink2);font-weight:800;background:#f8fbff}
           <button class="btn" id="saveQ">حفظ السؤال</button>
           <button class="btn ghost" id="cancelQ">إلغاء التعديل</button>
         </div>
-        <p class="note">السؤال اللي تضيفه هنا بيظهر للطلبة في نفس الامتحان بدل الأسئلة القديمة للمادة دي (لو أضفت سؤال واحد على الأقل).</p>
+        <p class="note">أسئلة كل صف/مادة/امتحان/ترم موجودة هنا، وأي تعديل أو حذف أو إضافة بيظهر للطلبة على طول في نفس الامتحان.</p>
       </div>
     </section>
   </div>
@@ -290,8 +291,8 @@ async function loadResults() {
 
 /* ---------- الأسئلة ---------- */
 async function loadQuestions() {
-  const g = $('qGrade').value, s = $('qSubject').value, e = $('qExam').value;
-  const rows = await api(`questions?select=*&grade=eq.${g}&subject=eq.${s}&exam=eq.${e}&order=id.desc`);
+  const g = $('qGrade').value, s = $('qSubject').value, e = $('qExam').value, t = $('qTerm').value;
+  const rows = await api(`questions?select=*&grade=eq.${g}&subject=eq.${s}&exam=eq.${e}&term=eq.${t}&order=id.asc`);
   $('qList').innerHTML = rows.length ? rows.map(r => `
     <div class="qitem">
       <b>${esc(r.q)}</b>
@@ -340,7 +341,7 @@ document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () =>
 }));
 
 ['rGrade', 'rSubject'].forEach(id => $(id).addEventListener('change', loadResults));
-['qGrade', 'qSubject', 'qExam'].forEach(id => $(id).addEventListener('change', () => { editingId = null; resetForm(); loadQuestions(); }));
+['qGrade', 'qSubject', 'qExam', 'qTerm'].forEach(id => $(id).addEventListener('change', () => { editingId = null; resetForm(); loadQuestions(); }));
 
 $('qList').addEventListener('click', async (e) => {
   const edit = e.target.dataset?.edit, del = e.target.dataset?.del;
@@ -377,7 +378,7 @@ $('saveQ').addEventListener('click', async () => {
   const options = ['fA', 'fB', 'fC', 'fD'].map(id => $(id).value.trim());
   const answer = Number($('fAns').value);
   if (!q || options.some(o => !o)) { $('qMsg').className = 'msg err'; $('qMsg').textContent = 'اكتب السؤال و4 اختيارات.'; return; }
-  const row = { grade: $('qGrade').value, subject: $('qSubject').value, exam: Number($('qExam').value), q, options, answer, active: true };
+  const row = { grade: $('qGrade').value, subject: $('qSubject').value, exam: Number($('qExam').value), term: Number($('qTerm').value), q, options, answer, active: true };
   try {
     if (editingId) await api(`questions?id=eq.${editingId}`, { method: 'PATCH', headers: { Prefer: 'return=minimal' }, body: JSON.stringify(row) });
     else await api('questions', { method: 'POST', headers: { Prefer: 'return=minimal' }, body: JSON.stringify(row) });

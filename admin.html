@@ -27,6 +27,13 @@ a{color:var(--blue)}
 input,select,textarea{width:100%;font:inherit;font-size:14px;padding:10px 12px;border:1.5px solid #dbe6f5;border-radius:12px;background:#fff;color:var(--ink)}
 textarea{min-height:70px;resize:vertical}
 label{display:block;font-size:12.5px;font-weight:800;margin:8px 2px 4px}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.quick a,.quick button{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;font:inherit;font-size:12.5px;font-weight:800;color:var(--ink);text-decoration:none;cursor:pointer}
+.quick a:hover,.quick button:hover{border-color:#2563eb;color:#2563eb}
+.quick .ic{font-size:14px;line-height:1}
+.quick .cur{background:#eff6ff;border-color:#bfdbfe;color:#1d4ed8}
+.quick .cp{color:#047857}
+.quick .cp.done{background:#ecfdf5;border-color:#a7f3d0}
 .tabs{display:flex;gap:8px;margin:10px 0}
 .tab{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:8px 16px;font:inherit;font-size:13px;font-weight:800;color:var(--ink2);cursor:pointer}
 .tab.on{background:var(--blue);border-color:var(--blue);color:#fff}
@@ -85,6 +92,12 @@ th{font-size:11px;color:var(--ink2);font-weight:800;background:#f8fbff}
       </div>
     </div>
     <p class="tag">لوحة التحكم — الزوار والنتايج والأسئلة</p>
+    <div class="quick">
+      <a class="cur" href="https://youzertaleemi.github.io/admin.html" target="_blank" rel="noopener"><span class="ic">🔐</span> لوحة التحكم</a>
+      <a href="https://youzertaleemi.github.io/" target="_blank" rel="noopener"><span class="ic">🌐</span> الموقع الرئيسي</a>
+      <button type="button" class="cp" id="copySite"><span class="ic">🔗</span> انسخ لينك المشاركة</button>
+    </div>
+
 
     <div class="tabs">
       <button class="tab on" data-tab="overview">نظرة عامة</button>
@@ -386,6 +399,19 @@ $('saveQ').addEventListener('click', async () => {
     resetForm();
     loadQuestions();
   } catch (err) { $('qMsg').className = 'msg err'; $('qMsg').textContent = err.message; }
+});
+
+
+/* ---------- لينكات سريعة ---------- */
+$('copySite').addEventListener('click', async () => {
+  const url = 'https://youzertaleemi.github.io/';
+  const btn = $('copySite');
+  try { await navigator.clipboard.writeText(url); }
+  catch { const t = document.createElement('textarea'); t.value = url; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
+  btn.classList.add('done');
+  const old = btn.innerHTML;
+  btn.innerHTML = '<span class="ic">✅</span> اتنسخ: ' + url;
+  setTimeout(() => { btn.classList.remove('done'); btn.innerHTML = old; }, 2200);
 });
 
 /* ---------- البداية ---------- */

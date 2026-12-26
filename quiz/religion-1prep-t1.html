@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<title>كويز التربية الدينية — أولى إعدادي — الترم الأول</title>
+<style>
+  :root{
+    --ink:#14202b; --muted:#5b6b78; --line:#e2e8ee;
+    --green:#0f8a4a; --green-soft:#e7f7ee;
+    --red:#c62828; --red-soft:#fdecec;
+    --teal:#0f766e; --teal-soft:#e6f4f2;
+    --bg:#f4f7f9; --card:#ffffff;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"Segoe UI","Tahoma","Noto Naskh Arabic","Arial",sans-serif;
+    font-size:20px; line-height:1.65;
+    padding:14px 12px calc(20px + env(safe-area-inset-bottom));
+  }
+  .wrap{max-width:640px; margin:0 auto}
+  .top{display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin-bottom:10px; flex-wrap:nowrap}
+  .subject{font-size:17px; font-weight:800; color:var(--teal); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .counter{font-size:16px; font-weight:700; color:var(--muted); white-space:nowrap; flex:0 0 auto}
+  .bar{height:10px; background:#dde6ec; border-radius:99px; overflow:hidden; margin-bottom:16px}
+  .bar > i{display:block; height:100%; width:0; background:var(--teal); border-radius:99px; transition:width .25s ease}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:18px; padding:18px 16px; box-shadow:0 1px 2px rgba(20,32,43,.05)}
+  .q{font-size:23px; font-weight:800; line-height:1.55; margin:0 0 16px}
+  .opts{display:grid; gap:11px}
+  .opt{
+    display:block; width:100%; text-align:right; cursor:pointer;
+    background:#fff; color:var(--ink);
+    border:2px solid var(--line); border-radius:14px;
+    padding:15px 14px; font-size:20px; font-weight:600; font-family:inherit; line-height:1.45;
+    min-height:58px;
+  }
+  .opt:active{transform:scale(.995)}
+  .opt .mark{font-weight:900; margin-inline-end:8px; color:var(--muted)}
+  .opt.good{background:var(--green-soft); border-color:var(--green); color:#0a5c33}
+  .opt.good .mark{color:var(--green)}
+  .opt.bad{background:var(--red-soft); border-color:var(--red); color:#8e1c1c}
+  .opt.bad .mark{color:var(--red)}
+  .opt.dim{opacity:.75}
+  .opt[disabled]{cursor:default}
+  .fb{margin-top:14px; border-radius:14px; padding:13px 14px; font-size:20px; font-weight:700; display:none}
+  .fb.show{display:block}
+  .fb.ok{background:var(--green-soft); color:#0a5c33; border:1px solid #bfe8ce}
+  .fb.no{background:var(--red-soft); color:#8e1c1c; border:1px solid #f6cfcf}
+  .fb .why{display:block; font-size:18px; font-weight:600; margin-top:6px; opacity:.95; line-height:1.5}
+  .next{
+    margin-top:14px; width:100%; border:0; border-radius:14px; cursor:pointer;
+    background:var(--teal); color:#fff; font-family:inherit;
+    font-size:21px; font-weight:800; padding:16px 14px; min-height:58px;
+    display:none;
+  }
+  .next.show{display:block}
+  .next:active{background:#0b5d57}
+  /* نتيجة */
+  .score{text-align:center; padding:8px 0 4px}
+  .score .big{font-size:54px; font-weight:900; color:var(--teal); line-height:1.15}
+  .score .of{font-size:21px; font-weight:700; color:var(--muted); margin-top:2px}
+  .score .msg{font-size:24px; font-weight:800; margin-top:10px}
+  .score .sub{font-size:19px; color:var(--muted); margin-top:6px}
+  .review{margin-top:18px; border-top:1px solid var(--line); padding-top:14px}
+  .review h3{font-size:20px; margin:0 0 10px}
+  .review li{font-size:18px; margin-bottom:12px; line-height:1.5}
+  .review b{color:var(--green)}
+  .again{
+    margin-top:16px; width:100%; border:2px solid var(--teal); background:#fff; color:var(--teal);
+    border-radius:14px; font-family:inherit; font-size:21px; font-weight:800; padding:15px; min-height:58px; cursor:pointer;
+  }
+  .foot{text-align:center; font-size:16px; color:var(--muted); margin-top:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="subject">دين · أولى إعدادي · الترم الأول</div>
+    <div class="counter" id="counter"></div>
+  </div>
+  <div class="bar"><i id="prog"></i></div>
+  <div id="stage"></div>
+  <div class="foot">٢٥ سؤال على منهج الترم الأول</div>
+</div>
+
+<script>
+var QS = [
+ {u:"العقيدة", q:"معنى اسم الله «المغيث» أنه ...", o:["يغيث عباده عند الكرب ويكشف عنهم","يرزق الأغنياء فقط","يخلق الناس يوم القيامة","يحاسب العباد على أعمالهم"], a:0, w:"المغيث هو الذي يجيب دعوة الملهوف ويفرّج كربه."},
+ {u:"القرآن والتفسير", q:"سورة التحريم من السور ...", o:["المكية","المدنية","المكية في أولها والمدنية في آخرها","التي نزلت قبل الهجرة"], a:1, w:"سورة التحريم مدنية، وعدد آياتها ١٢ آية."},
+ {u:"القرآن والتفسير", q:"قول الله تعالى ﴿يا أيها النبي لم تحرم ما أحل الله لك﴾ يدل على أن ...", o:["تحريم الحلال لا يجوز","النبي ﷺ لا يحب العسل","الحلال قليل في الإسلام","التحريم يكون بالنية فقط"], a:0, w:"لا يجوز لأحد أن يحرّم ما أحل الله، ولو كان النبي ﷺ."},
+ {u:"التجويد", q:"علم التجويد هو ...", o:["إخراج كل حرف من مخرجه وإعطاؤه حقه ومستحقه من الصفات","معرفة معاني الكلمات الصعبة في القرآن","حفظ القرآن الكريم كاملًا","ترتيب سور القرآن"], a:0, w:"التجويد يعطى كل حرف حقه من المخارج والصفات."},
+ {u:"العبادات", q:"حكم صلاة الجنازة ...", o:["سنة مؤكدة","فرض كفاية","فرض عين على كل مسلم","مكروهة"], a:1, w:"لو قام بها بعض المسلمين سقطت عن الباقين."},
+ {u:"العبادات", q:"عدد التكبيرات في صلاة الجنازة ...", o:["تكبيرتان","ثلاث تكبيرات","أربع تكبيرات","خمس تكبيرات"], a:2, w:"أربع تكبيرات، وبعد كل تكبيرة دعاء أو قراءة."},
+ {u:"العبادات", q:"صلاة الجنازة ...", o:["فيها ركوع وسجود","لا ركوع فيها ولا سجود","فيها سجود فقط","فيها ركوع فقط"], a:1, w:"صلاة الجنازة كلها قيام وتكبير ودعاء، بلا ركوع ولا سجود."},
+ {u:"السير", q:"نزل الوحي على النبي ﷺ في غار حراء، وكان عمره ...", o:["ثلاثين سنة","أربعين سنة","خمسين سنة","ثلاثة وستين سنة"], a:1, w:"نزل الوحي وهو ﷺ في الأربعين من عمره."},
+ {u:"السير", q:"موقف نبي الله يوسف عليه السلام في قصر العزيز يدل على ...", o:["العفة والاستعصام عن الحرام","حب المال","الخوف من الناس","الكذب"], a:0, w:"قال ﴿معاذ الله﴾ وفضّل السجن على المعصية."},
+ {u:"العقيدة", q:"معنى اسم الله «الكريم» أنه ...", o:["كثير الخير يعطي بلا سؤال ولا مقابل","يحب المال","يعطي الأغنياء فقط","يمنع الرزق عن الناس"], a:0, w:"الكريم يعطي بلا سؤال، ويجود بلا مقابل."},
+ {u:"القرآن والتفسير", q:"﴿قوا أنفسكم وأهليكم نارًا﴾ تعني ...", o:["أن نأمر أهلنا بالخير وننهاهم عن المعصية","أن نترك أهلنا يفعلون ما يريدون","أن نجمع المال لأهلنا","أن نسافر عن أهلنا"], a:0, w:"الوقاية من النار تكون بتعليم الأهل والأمر بالمعروف."},
+ {u:"التجويد", q:"عدد الحروف الحلقية ...", o:["أربعة","خمسة","ستة","ثمانية"], a:2, w:"الهمزة والهاء والعين والحاء والغين والخاء."},
+ {u:"العبادات", q:"من رُخَص الإسلام في الطهارة عند فقد الماء أو المرض ...", o:["التيمم بالصعيد الطاهر","ترك الصلاة","تأخير الصلاة أسبوعًا","الوضوء بالعصير"], a:0, w:"التيمم رخصة من الله عند تعذر استعمال الماء."},
+ {u:"السير", q:"عدد الذين بايعوا النبي ﷺ في بيعة العقبة الأولى ...", o:["ستة","اثنا عشر","ثلاثة وسبعون","مئة"], a:1, w:"بيعة العقبة الأولى كانوا ١٢ رجلًا من الأنصار."},
+ {u:"السير", q:"بيعة العقبة الثانية كانت على ...", o:["النصرة والدفاع عن النبي ﷺ","التجارة مع قريش","الخروج إلى الطائف","الهجرة إلى الحبشة"], a:0, w:"بايع الأنصار النبي ﷺ على النصرة والمنعة، ومهّدت للهجرة."},
+ {u:"السير", q:"صبر نبي الله أيوب عليه السلام كان على ...", o:["المرض وفقد المال والولد","الجهاد في سبيل الله","الهجرة من مكة","تربية الأبناء"], a:0, w:"وصفه الله بقوله ﴿إنا وجدناه صابرًا نعم العبد إنه أواب﴾."},
+ {u:"القيم والأخلاق", q:"من منهج الإسلام في الحفاظ على البيئة ...", o:["النهي عن الإسراف وإماطة الأذى عن الطريق","ترك النظافة للآخرين","زيادة المخلفات في الشارع","قطع الأشجار بلا سبب"], a:0, w:"الإسلام ينهى عن الإسراف ويأمر بالنظافة وحفظ الماء والشجر."},
+ {u:"العقيدة", q:"معنى اسم الله «الحكيم» أنه ...", o:["يضع الأمور في مواضعها ويحكم خلقه","يعطي المال لكل الناس","يعجل العقاب","يخلق الأشياء بلا هدف"], a:0, w:"الحكيم هو الذي أحكم كل شيء ووضع كل أمر في موضعه."},
+ {u:"القرآن والتفسير", q:"﴿ومن يتق الله يجعل له مخرجًا﴾ تدل على أن التقوى سبب ...", o:["للفرج والرزق","للفقر","للمرض","للبعد عن الناس"], a:0, w:"من يتق الله يفرّج عنه ويأتيه الرزق من حيث لا يحتسب."},
+ {u:"القرآن والتفسير", q:"عدة المرأة الحامل تنتهي ...", o:["بوضع الحمل","بمرور ثلاثة أشهر","بمرور سنة كاملة","بعودة الزوج"], a:0, w:"﴿وأولات الأحمال أجلهن أن يضعن حملهن﴾."},
+ {u:"التجويد", q:"أكثر حروف اللغة العربية تخرج من ...", o:["الشفتين","اللسان","الخيشوم","الجوف"], a:1, w:"من اللسان تخرج عشرة مخارج لحروفه."},
+ {u:"العبادات", q:"من أركان الصلاة ...", o:["تكبيرة الإحرام","رفع الصوت في الصلاة","قراءة سورة بعد الفاتحة","السجود على سجادة"], a:0, w:"تكبيرة الإحرام ركن، لا تصح الصلاة بدونها."},
+ {u:"السير", q:"أول ما بناه النبي ﷺ في المدينة ...", o:["المسجد","السوق","القصر","الحمام"], a:0, w:"بنى المسجد النبوي أولًا، ثم آخى بين المهاجرين والأنصار."},
+ {u:"السير", q:"لبث أصحاب الكهف في كهفهم ...", o:["ثلاث سنوات","ثلاث مئة سنين وازدادوا تسعًا","أربعين يومًا","ألف سنة"], a:1, w:"قال تعالى ﴿ولبثوا في كهفهم ثلاث مائة سنين وازدادوا تسعًا﴾."},
+ {u:"القيم والأخلاق", q:"من آداب الاستئذان ...", o:["الاستئذان ثلاثًا ثم الانصراف","الدخول بلا استئذان","الوقوف أمام الباب طويلًا","فتح الباب بنفسك"], a:0, w:"قال ﷺ: الاستئذان ثلاث، فإن أُذن لك وإلا فارجع."}
+];
+
+var PRAISE = ["شاطر! 👏","برافو! 🌟","عاش! 💪","كده تمام! ✅","ممتاز! 🎉","حلو أوي! 👌"];
+
+function ar(n){
+  var L = "0123456789", A = "٠١٢٣٤٥٦٧٨٩", s = "";
+  n = String(n);
+  for (var i=0;i<n.length;i++){ var j = L.indexOf(n.charAt(i)); s += (j >= 0 ? A.charAt(j) : n.charAt(i)); }
+  return s;
+}
+
+var idx = 0, correct = 0, answered = false, wrongs = [];
+var stage = document.getElementById("stage");
+var counter = document.getElementById("counter");
+var prog = document.getElementById("prog");
+
+function paintProgress(){
+  counter.textContent = "سؤال " + ar(idx+1) + " من " + ar(QS.length);
+  prog.style.width = ((idx)/QS.length*100) + "%";
+}
+
+function render(){
+  answered = false;
+  paintProgress();
+  var q = QS[idx];
+  var html = '<div class="card">';
+  html += '<p class="q">' + q.q + '</p>';
+  html += '<div class="opts">';
+  for (var i=0;i<q.o.length;i++){
+    html += '<button type="button" class="opt" data-i="'+i+'"><span class="mark">' + "أبجد".charAt(0) + '</span>' + q.o[i] + '</button>';
+  }
+  html += '</div>';
+  html += '<div class="fb" id="fb"></div>';
+  html += '<button type="button" class="next" id="next">السؤال اللي بعده ←</button>';
+  html += '</div>';
+  stage.innerHTML = html;
+
+  var opts = stage.querySelectorAll(".opt");
+  var letters = ["أ","ب","ج","د"];
+  for (var k=0;k<opts.length;k++){
+    opts[k].querySelector(".mark").textContent = letters[k] + ")";
+    opts[k].addEventListener("click", onPick);
+  }
+  document.getElementById("next").addEventListener("click", onNext);
+}
+
+function onPick(e){
+  if (answered) return;
+  answered = true;
+  var chosen = +e.currentTarget.getAttribute("data-i");
+  var q = QS[idx];
+  var opts = stage.querySelectorAll(".opt");
+  var fb = document.getElementById("fb");
+  var next = document.getElementById("next");
+
+  for (var i=0;i<opts.length;i++){
+    opts[i].disabled = true;
+    if (i === q.a) opts[i].classList.add("good");
+    else opts[i].classList.add("dim");
+  }
+
+  if (chosen === q.a){
+    correct++;
+    opts[chosen].classList.remove("dim");
+    opts[chosen].classList.add("good");
+    fb.className = "fb ok show";
+    fb.innerHTML = PRAISE[Math.floor(Math.random()*PRAISE.length)] + '<span class="why">' + q.w + '</span>';
+  } else {
+    opts[chosen].classList.remove("dim");
+    opts[chosen].classList.add("bad");
+    fb.className = "fb no show";
+    fb.innerHTML = 'مش مشكلة، شوف الإجابة الصح 👆<span class="why">' + q.w + '</span>';
+    wrongs.push({q:q, chosen:chosen});
+  }
+
+  next.textContent = (idx === QS.length-1) ? "شوف درجتك ←" : "السؤال اللي بعده ←";
+  next.classList.add("show");
+  prog.style.width = ((idx+1)/QS.length*100) + "%";
+  if (navigator.vibrate) { try{ navigator.vibrate(chosen===q.a?18:0); }catch(err){} }
+}
+
+function onNext(){
+  if (idx < QS.length-1){ idx++; render(); window.scrollTo(0,0); }
+  else showScore();
+}
+
+function showScore(){
+  counter.textContent = "خلصت";
+  prog.style.width = "100%";
+  var n = QS.length, pct = Math.round(correct/n*100);
+  var msg, sub;
+  if (correct >= n-2){ msg = "ممتاز جدًا يا بطل! 🏆"; sub = "انت جاهز للامتحان بالنتيجة دي."; }
+  else if (correct >= 19){ msg = "حلو أوي! 💪"; sub = "شوية مراجعة على الغلطات وتبقى تمام."; }
+  else if (correct >= 13){ msg = "كويس، محتاج مراجعة 🙂"; sub = "راجع الأخطاء اللي تحت وحاول تاني."; }
+  else { msg = "يلا نراجع مع بعض 🤍"; sub = "متقلقش، اقرا الغلطات مرة واعمل الكويز تاني."; }
+
+  var html = '<div class="card"><div class="score">';
+  html += '<div class="big">' + ar(correct) + '</div>';
+  html += '<div class="of">من ' + ar(n) + ' سؤال</div>';
+  html += '<div class="msg">' + msg + '</div>';
+  html += '<div class="sub">' + sub + ' (' + ar(pct) + '٪)</div>';
+  html += '</div>';
+
+  if (wrongs.length){
+    html += '<div class="review"><h3>راجع دول تاني (' + ar(wrongs.length) + ')</h3><ol>';
+    for (var i=0;i<wrongs.length;i++){
+      var w = wrongs[i];
+      html += '<li>' + w.q.q + '<br><b>الإجابة الصح: ' + w.q.o[w.q.a] + '</b><br><span style="color:#5b6b78">' + w.q.w + '</span></li>';
+    }
+    html += '</ol></div>';
+  } else {
+    html += '<div class="review"><h3>ولا غلطة! 🎯</h3></div>';
+  }
+
+  html += '<button type="button" class="again" id="again">أعد الكويز من الأول</button>';
+  html += '</div>';
+  stage.innerHTML = html;
+  document.getElementById("again").addEventListener("click", function(){
+    idx = 0; correct = 0; wrongs = []; render(); window.scrollTo(0,0);
+  });
+  window.scrollTo(0,0);
+}
+
+render();
+</script>
+</body>
+</html>

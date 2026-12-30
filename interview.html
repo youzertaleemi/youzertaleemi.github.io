@@ -57,7 +57,9 @@
   .btn[hidden]{display:none}
 
   .end{text-align:center;padding:10px 0}
+  .badge{display:inline-block;background:var(--gold-soft);border:2px solid var(--gold);color:#7a5f00;font-weight:800;font-size:20px;border-radius:99px;padding:6px 18px;margin-bottom:4px}
   .end h2{font-size:24px;margin:6px 0 8px}
+  .end .btn{width:100%}
   .end p{font-size:17px;color:var(--muted);margin:0 0 14px}
   .tips{text-align:right;background:var(--gold-soft);border:1px solid #eddfae;border-radius:14px;padding:14px;font-size:17px;margin-bottom:14px}
   .tips b{display:block;margin-bottom:6px}
@@ -224,10 +226,11 @@ function onNext(){
 
 function endScreen(){
   counter.textContent = "خلصت";
+  document.querySelector('.foot').style.display = 'none';
   prog.style.width = "100%";
   stage.innerHTML =
     '<div class="card"><div class="end">' +
-      '<div style="font-size:40px">🎯</div>' +
+      '<div class="badge">١٠٠٪</div>' +
       '<h2>خلصت الـ٢٠ سؤال</h2>' +
       '<p>دلوقتي ارجع لأصعب ٥ أسئلة وحاول تقول الرد من غير ما تبص.</p>' +
     '</div>' +
@@ -240,7 +243,7 @@ function endScreen(){
     '</ul></div>' +
     '<button type="button" class="btn next" id="again">ابدأ من الأول</button>' +
     '</div>';
-  document.getElementById('again').addEventListener('click', function(){ idx=0; render(); window.scrollTo(0,0); });
+  document.getElementById('again').addEventListener('click', function(){ idx=0; document.querySelector('.foot').style.display=''; render(); window.scrollTo(0,0); });
   window.scrollTo(0,0);
 }
 

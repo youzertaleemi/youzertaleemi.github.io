@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#c9a227">
+<meta name="robots" content="noindex">
+<title>أسئلة المقابلة — يوزر تعليمي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#111418; --muted:#5d6672; --line:#e7e3d8;
+    --gold:#c9a227; --gold-soft:#fbf5e3;
+    --blue:#eaf2f9; --blue-line:#cfe0ef;
+    --bg:#fbfbf9; --card:#ffffff;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"Cairo","Segoe UI",Tahoma,"Noto Kufi Arabic",sans-serif;
+    font-size:19px; line-height:1.75;
+    padding:14px 12px calc(22px + env(safe-area-inset-bottom));
+  }
+  .wrap{max-width:640px;margin:0 auto}
+  .top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px}
+  .brand{font-size:16px;font-weight:800;color:var(--gold);white-space:nowrap}
+  .counter{font-size:15px;font-weight:700;color:var(--muted);white-space:nowrap}
+  h1{font-size:22px;font-weight:800;margin:2px 0 4px;line-height:1.4}
+  .sub{font-size:15px;color:var(--muted);margin-bottom:14px}
+  .bar{height:8px;background:#eae6da;border-radius:99px;overflow:hidden;margin-bottom:16px}
+  .bar > i{display:block;height:100%;width:0;background:var(--gold);border-radius:99px;transition:width .25s ease}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 16px;box-shadow:0 1px 2px rgba(17,20,24,.05)}
+  .qtag{font-size:13px;font-weight:800;color:var(--gold);letter-spacing:.5px;margin-bottom:6px}
+  .q{font-size:21px;font-weight:800;line-height:1.5;margin:0}
+  .hint{margin-top:12px;font-size:15px;color:var(--muted);display:flex;align-items:center;gap:6px}
+  .hint b{color:var(--gold)}
+
+  .answer{display:none;margin-top:14px;border-radius:14px;padding:14px 14px;background:var(--blue);border:1px solid var(--blue-line);font-size:18px;line-height:1.8}
+  .answer.show{display:block}
+  .answer .lbl{display:block;font-size:13px;font-weight:800;color:#2b6a9b;margin-bottom:6px;letter-spacing:.4px}
+  .answer p{margin:0 0 8px}
+  .answer p:last-child{margin:0}
+
+  .row{display:flex;gap:10px;margin-top:14px}
+  .btn{
+    flex:1;border:0;border-radius:14px;cursor:pointer;font-family:inherit;
+    font-size:18px;font-weight:800;padding:15px 12px;min-height:54px;
+  }
+  .btn.next{background:var(--ink);color:#fff}
+  .btn.next:active{background:#000}
+  .btn.ghost{background:#fff;color:var(--ink);border:2px solid var(--line);flex:0 0 auto;padding-inline:16px}
+  .btn.reveal{background:var(--gold);color:#231c00}
+  .btn[hidden]{display:none}
+
+  .end{text-align:center;padding:10px 0}
+  .end h2{font-size:24px;margin:6px 0 8px}
+  .end p{font-size:17px;color:var(--muted);margin:0 0 14px}
+  .tips{text-align:right;background:var(--gold-soft);border:1px solid #eddfae;border-radius:14px;padding:14px;font-size:17px;margin-bottom:14px}
+  .tips b{display:block;margin-bottom:6px}
+  .tips ul{margin:0;padding-inline-start:20px}
+  .tips li{margin-bottom:6px}
+  .foot{text-align:center;font-size:14px;color:var(--muted);margin-top:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand">جائزة المبدع الصغير</div>
+    <div class="counter" id="counter"></div>
+  </div>
+  <h1>أسئلة المقابلة — مشروع «يوزر تعليمي»</h1>
+  <div class="sub">٢٠ سؤال متوقّع من لجنة التحكيم، وكل سؤال فيه رد جاهز تقوله.</div>
+  <div class="bar"><i id="prog"></i></div>
+  <div id="stage"></div>
+  <div class="foot">دوس على الكارت عشان يفتح الرد</div>
+</div>
+
+<script>
+var QS = [
+ {q:"عرّفنا بنفسك وبمشروعك في دقيقة.",
+  a:["أنا يوسف وائل، طالب في أولى إعدادي. عملت موقع اسمه «يوزر تعليمي»، منصة تعليمية مجانية للطلبة من الأول الابتدائي للتالت الإعدادي.",
+     "الموقع فيه ٩ صفوف، كل صف ترمين، وأكثر من ٩ آلاف و٦٠٠ سؤال اختيار من متعدد في ٧ مواد، وامتحانات تفاعلية الطالب يحلها ويشوف نتيجته على طول."]},
+
+ {q:"إيه اللي خلاك تعمل موقع تعليمي؟",
+  a:["الفكرة جات من نفسي: أنا طالب، وشفت إن أصحابي بيدوروا على أسئلة للمراجعة وملاقيينش حاجة مرتبة ومجانية.",
+     "فقررت أعمل حاجة بسيطة: الطالب يدخل، يختار صفه ومادته، ويحل امتحان ويشوف نتيجته في نفس اللحظة، من غير ما يدفع حاجة."]},
+
+ {q:"إيه الجديد في موقعك؟ وليه حد يستخدمه بدل أي موقع تاني؟",
+  a:["أول حاجة: مجاني بالكامل، من غير اشتراك ولا حتى تسجيل إجباري — الطالب يقدر يحل من غير حساب.",
+     "تاني حاجة: مرتب على منهج مصر بالصف والترم والمادة، مش أسئلة عامة.",
+     "وتالت حاجة: بيشجّع الطالب — لما يوصل ٥ نجوم بيطلعله شهادة باسمه، وفي لوحة تحكم بيشوف تقدمه."]},
+
+ {q:"انت عملت الموقع لوحدك؟",
+  a:["أنا اللي اخترت الفكرة، والمحتوى، والتصميم، والمواد اللي هتكون في الموقع، وأنا اللي بجرب الموقع وأقول إيه اللي ناقص وإيه اللي غلط.",
+     "في التنفيذ استعنت بأدوات ذكاء اصطناعي ساعدتني أكتب الكود وأسرّع الشغل — أنا طالب في أولى إعدادي، فمن غير المساعدة دي مكنتش قدرت أخلص الموقع بالسرعة دي."]},
+
+ {q:"استخدمت ذكاء اصطناعي؟ إزاي بالظبط؟",
+  a:["أيوه، استخدمته، ومش هخبي ده. استخدمته في كتابة الكود وفي ترتيب شكل الصفحات، وفي إني أراجع الأسئلة وأتأكد إنها مكتوبة صح.",
+     "بس القرارات كانت مني: أنا اللي حددت الموقع شكله إيه، وفيه إيه، ومين اللي يستخدمه، وأنا اللي براجع كل حاجة قبل ما تنزل.",
+     "بالنسبة لي الذكاء الاصطناعي زي أي أداة — زي الآلة الحاسبة أو برنامج التصميم — اللي بيفرق هو الفكرة واللي بيوجّه الأداة."]},
+
+ {q:"مين اللي بيستخدم موقعك؟ وكام واحد؟",
+  a:["الموقع لسه جديد، فالأرقام مش كبيرة، ومش هقول أرقام مش حقيقية.",
+     "اللي بيستخدمه دلوقتي طلبة من مدرستي وأصحابي، وعندي قناة واتساب للطلاب بيوصلهم عليها أي جديد.",
+     "اللي يهمني دلوقتي إن اللي يدخل الموقع يلاقي حاجة تفيده فعلاً، والأرقام هتجيب بعضها بعد كده."]},
+
+ {q:"الموقع مجاني — إزاي هتكسب منه؟",
+  a:["الموقع نفسه هيفضل مجاني، ده مبدأ عندي.",
+     "بس فيه طرق مش هتضر الطالب: زي نسخة مخصصة لمدرسة أو سنتر باسمه، أو مذكرات مراجعة PDF جاهزة للطباعة بيشتريها اللي عايزها.",
+     "ومش هحط إعلانات مزعجة تخرب تجربة الطالب."]},
+
+ {q:"إيه أصعب حاجة قابلتك في المشروع؟",
+  a:["أصعب حاجة كانت المحتوى: إن الأسئلة تكون على المنهج بجد. في الأول لقيت أسئلة كتير مش من منهج الصف، فراجعت المواد واحدة واحدة وصلحت اللي مش مظبوط.",
+     "وتاني أصعب حاجة إني أوفق بين المدرسة والموقع — كنت بشتغل عليه بعد ما أخلص مذاكرة، وده كان بياخد وقت كبير."]},
+
+ {q:"إيه خططك للموقع في المستقبل؟",
+  a:["عايز أكمّل الأسئلة في كل الصفوف والمواد، وأضيف شرح لكل إجابة مش بس صح وغلط.",
+     "وعايز الطالب يقدر يعمل امتحان كامل ويشوف تقرير بكل غلطة وسببها، وأضيف مواد تانية زي اللغة الثانية."]},
+
+ {q:"ليه اخترت المجال ده تحديدًا؟",
+  a:["لأني عايش المشكلة بنفسي. أنا طالب، وعارف إحساس إنك تدور على حاجة تراجع بيها ومتلاقيش.",
+     "وحبيت إني أتعلم حاجة جديدة في نفس الوقت — أنا اتعلمت من المشروع ده أكتر من أي حاجة، اتعلمت تصميم وبرمجة وتنظيم شغل."]},
+
+ {q:"إيه اللي يخلي اللجنة تختارك؟",
+  a:["أنا مش بس جيت بفكرة — أنا نفذت. الموقع شغال فعلاً على النت، فيه أكتر من ٩ آلاف و٦٠٠ سؤال، وحد يقدر يدخل دلوقتي ويستخدمه.",
+     "وكمان أنا صغير في السن، وبدأت بحاجة صغيرة وكبرتها لوحدي، وده اللي بيثبت إن الفكرة مش مجرد كلام."]},
+
+ {q:"إزاي تأكدت إن الأسئلة صح وعلى المنهج؟",
+  a:["رجعت لكتاب الوزارة وفهرس المنهج لكل مادة، وراجعت الأسئلة مادة مادة. لقيت مواد فيها أسئلة قديمة أو من صف تاني، فصلحتها وحطيت أسئلة على المنهج الفعلي.",
+     "وعندي في الموقع لوحة تحكم أقدر منها أضيف سؤال أو أشيل سؤال غلط في أي وقت."]},
+
+ {q:"لو طالب قال لك السؤال ده غلط، بتعمل إيه؟",
+  a:["براجع السؤال فورًا من الكتاب، ولو طلعت غلطة بصلحها أو بشيله.",
+     "الطلبة عندهم قناة واتساب بيوصلوني منها، وأنا بحاول أرد وأصلح بسرعة، لأن ثقة الطالب في الموقع أهم من أي حاجة."]},
+
+ {q:"إيه التقنيات اللي استخدمتها في الموقع؟",
+  a:["الموقع مبني بـ HTML وCSS وJavaScript، والواجهة بـ React، وبيانات الأسئلة والحسابات على Supabase، والموقع منشور مجانًا على GitHub Pages، ونموذج التواصل شغال بـ Web3Forms.",
+     "كل حاجة مستخدمة مجانية، وده اللي خلاني أقدر أشغل الموقع من غير أي تكلفة."]},
+
+ {q:"إزاي الموقع شغال من غير ما تدفع فلوس؟",
+  a:["استخدمت خدمات مجانية: GitHub Pages للاستضافة، وSupabase للبيانات، وخطوط وواجهة بسيطة من غير صور تقيلة.",
+     "كمان خليت الصفحات خفيفة عشان تفتح على النت الضعيف، لأن كتير من الطلبة مش عندهم نت قوي."]},
+
+ {q:"إزاي الناس هتعرف الموقع؟",
+  a:["بدأت بقناة واتساب للطلبة، وبمشاركة الموقع في مجموعات المدرسة والجروبات التعليمية.",
+     "وبعد كده أي مدرس أو سنتر بيشوف الموقع ومحتواه ممكن يوصّله لطلبة أكتر، وده بيجيب مستخدمين حقيقيين مش إعلانات."]},
+
+ {q:"لو حد قلّد موقعك أو أخد فكرتك؟",
+  a:["مش خايف من ده. اللي بيتقلد الشكل، مش هيتقلد الشغل اللي وراه — المحتوى والمراجعة والتحديث المستمر.",
+     "وأنا مكسبي الحقيقي إني اتعلمت أعمل حاجة من الصفر، ودي حاجة محدش يقدر ياخدها مني."]},
+
+ {q:"إيه أهم حاجة اتعلمتها من المشروع؟",
+  a:["اتعلمت إن الفكرة لوحدها مش كفاية — لازم تنفذها وتفضل تصلح فيها.",
+     "واتعلمت إن أحسن حاجة أعملها إني أسمع من اللي بيستخدموا الموقع، لأن كل ملاحظة منهم بتخليه أحسن."]},
+
+ {q:"إزاي بتوفق بين المدرسة والموقع؟",
+  a:["المدرسة أولوية عندي، فبشتغل على الموقع في وقت فراغي وبعد المذاكرة.",
+     "وفي فترات الامتحانات بوقف شغل تمامًا وأرجع بعدها، وده خلاني أتعلم أنظم وقتي أكتر."]},
+
+ {q:"كلمة أخيرة — ليه اللجنة تختار «يوزر تعليمي»؟",
+  a:["لأنه مشروع حقيقي، شغال، وبيحل مشكلة حقيقية عند طلبة مصريين، وببلاش.",
+     "وأنا مستعد أكمّل فيه وأطوّره، وده اللي بيميّزه — إنه بداية مش نهاية.",
+     "شكرًا لوقتكم."]}
+];
+
+var idx = 0, revealed = false;
+var stage = document.getElementById('stage');
+var counter = document.getElementById('counter');
+var prog = document.getElementById('prog');
+
+function ar(n){
+  var L="0123456789", A="٠١٢٣٤٥٦٧٨٩", s="";
+  n=String(n);
+  for(var i=0;i<n.length;i++){var j=L.indexOf(n.charAt(i)); s += (j>=0? A.charAt(j) : n.charAt(i));}
+  return s;
+}
+
+function render(){
+  revealed = false;
+  counter.textContent = "سؤال " + ar(idx+1) + " من " + ar(QS.length);
+  prog.style.width = (idx/QS.length*100) + "%";
+  var q = QS[idx];
+  var body = q.a.map(function(p){ return '<p>' + p + '</p>'; }).join('');
+  stage.innerHTML =
+    '<div class="card" id="card">' +
+      '<div class="qtag">سؤال ' + ar(idx+1) + '</div>' +
+      '<p class="q">' + q.q + '</p>' +
+      '<div class="hint" id="hint"><b>👆</b> دوس هنا عشان تشوف الرد</div>' +
+      '<div class="answer" id="answer"><span class="lbl">الرد اللي تقوله</span>' + body + '</div>' +
+      '<div class="row">' +
+        '<button type="button" class="btn reveal" id="reveal">افتح الرد</button>' +
+        '<button type="button" class="btn next" id="next" hidden>السؤال اللي بعده ←</button>' +
+      '</div>' +
+    '</div>';
+  document.getElementById('card').addEventListener('click', function(e){
+    if (e.target.closest('.btn')) return;
+    showAnswer();
+  });
+  document.getElementById('reveal').addEventListener('click', showAnswer);
+  document.getElementById('next').addEventListener('click', onNext);
+}
+
+function showAnswer(){
+  if (revealed) return;
+  revealed = true;
+  document.getElementById('answer').classList.add('show');
+  document.getElementById('hint').style.display = 'none';
+  var rv = document.getElementById('reveal');
+  rv.hidden = true;
+  var nx = document.getElementById('next');
+  nx.hidden = false;
+  nx.textContent = (idx === QS.length-1) ? "خلصت ✓" : "السؤال اللي بعده ←";
+  prog.style.width = ((idx+1)/QS.length*100) + "%";
+}
+
+function onNext(){
+  if (idx < QS.length-1){ idx++; render(); window.scrollTo(0,0); }
+  else endScreen();
+}
+
+function endScreen(){
+  counter.textContent = "خلصت";
+  prog.style.width = "100%";
+  stage.innerHTML =
+    '<div class="card"><div class="end">' +
+      '<div style="font-size:40px">🎯</div>' +
+      '<h2>خلصت الـ٢٠ سؤال</h2>' +
+      '<p>دلوقتي ارجع لأصعب ٥ أسئلة وحاول تقول الرد من غير ما تبص.</p>' +
+    '</div>' +
+    '<div class="tips"><b>نصايح قبل المقابلة</b><ul>' +
+      '<li>اتكلم ببطء وبصوت واضح، وخد نفس قبل ما تبدأ.</li>' +
+      '<li>الردود دي نقاط تساعدك — قولها بأسلوبك مش حفظ.</li>' +
+      '<li>لو سؤال مش عارفه، قول «مفكرتش في دي قبل كده، بس أتوقع…» بدل ما تسكت.</li>' +
+      '<li>متخبيش إنك استخدمت أدوات ذكاء اصطناعي — قولها بثقة، المهم اللي أنت عملته.</li>' +
+      '<li>خد معاك الموقع مفتوح على الموبايل عشان توريهم لو طلبوا.</li>' +
+    '</ul></div>' +
+    '<button type="button" class="btn next" id="again">ابدأ من الأول</button>' +
+    '</div>';
+  document.getElementById('again').addEventListener('click', function(){ idx=0; render(); window.scrollTo(0,0); });
+  window.scrollTo(0,0);
+}
+
+render();
+</script>
+</body>
+</html>

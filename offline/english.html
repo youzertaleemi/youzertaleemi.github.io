@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<meta name="robots" content="noindex">
+<title>اللغة الإنجليزية — أولى إعدادي — الترم الأول — أوفلاين</title>
+<style>
+  :root{
+    --ink:#14202b; --muted:#5b6b78; --line:#e2e8ee;
+    --green:#0f8a4a; --green-soft:#e7f7ee;
+    --red:#c62828; --red-soft:#fdecec;
+    --teal:#0f766e; --teal-soft:#e6f4f2;
+    --bg:#f4f7f9; --card:#ffffff;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"Segoe UI","Tahoma","Noto Naskh Arabic","Arial",sans-serif;
+    font-size:20px; line-height:1.65;
+    padding:14px 12px calc(20px + env(safe-area-inset-bottom));
+  }
+  .wrap{max-width:640px; margin:0 auto}
+  .top{display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin-bottom:10px; flex-wrap:nowrap}
+  .subject{font-size:17px; font-weight:800; color:var(--teal); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .counter{font-size:16px; font-weight:700; color:var(--muted); white-space:nowrap; flex:0 0 auto}
+  .bar{height:10px; background:#dde6ec; border-radius:99px; overflow:hidden; margin-bottom:16px}
+  .bar > i{display:block; height:100%; width:0; background:var(--teal); border-radius:99px; transition:width .25s ease}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:18px; padding:18px 16px; box-shadow:0 1px 2px rgba(20,32,43,.05)}
+  .q{font-size:23px; font-weight:800; line-height:1.55; margin:0 0 16px}
+  .opts{display:grid; gap:11px}
+  .opt{
+    display:block; width:100%; text-align:right; cursor:pointer;
+    background:#fff; color:var(--ink);
+    border:2px solid var(--line); border-radius:14px;
+    padding:15px 14px; font-size:20px; font-weight:600; font-family:inherit; line-height:1.45;
+    min-height:58px;
+  }
+  .opt:active{transform:scale(.995)}
+  .opt .mark{font-weight:900; margin-inline-end:8px; color:var(--muted)}
+  .opt.good{background:var(--green-soft); border-color:var(--green); color:#0a5c33}
+  .opt.good .mark{color:var(--green)}
+  .opt.bad{background:var(--red-soft); border-color:var(--red); color:#8e1c1c}
+  .opt.bad .mark{color:var(--red)}
+  .opt.dim{opacity:.75}
+  .opt[disabled]{cursor:default}
+  .fb{margin-top:14px; border-radius:14px; padding:13px 14px; font-size:20px; font-weight:700; display:none}
+  .fb.show{display:block}
+  .fb.ok{background:var(--green-soft); color:#0a5c33; border:1px solid #bfe8ce}
+  .fb.no{background:var(--red-soft); color:#8e1c1c; border:1px solid #f6cfcf}
+  .fb .why{display:block; font-size:18px; font-weight:600; margin-top:6px; opacity:.95; line-height:1.5}
+  .next{
+    margin-top:14px; width:100%; border:0; border-radius:14px; cursor:pointer;
+    background:var(--teal); color:#fff; font-family:inherit;
+    font-size:21px; font-weight:800; padding:16px 14px; min-height:58px;
+    display:none;
+  }
+  .next.show{display:block}
+  .next:active{background:#0b5d57}
+  /* نتيجة */
+  .score{text-align:center; padding:8px 0 4px}
+  .score .big{font-size:54px; font-weight:900; color:var(--teal); line-height:1.15}
+  .score .of{font-size:21px; font-weight:700; color:var(--muted); margin-top:2px}
+  .score .msg{font-size:24px; font-weight:800; margin-top:10px}
+  .score .sub{font-size:19px; color:var(--muted); margin-top:6px}
+  .review{margin-top:18px; border-top:1px solid var(--line); padding-top:14px}
+  .review h3{font-size:20px; margin:0 0 10px}
+  .review li{font-size:18px; margin-bottom:12px; line-height:1.5}
+  .review b{color:var(--green)}
+  .again{
+    margin-top:16px; width:100%; border:2px solid var(--teal); background:#fff; color:var(--teal);
+    border-radius:14px; font-family:inherit; font-size:21px; font-weight:800; padding:15px; min-height:58px; cursor:pointer;
+  }
+  .foot{text-align:center; font-size:16px; color:var(--muted); margin-top:16px}
+
+  .offline-tag{display:inline-block;background:var(--teal-soft);color:var(--teal);border:1px solid #bfe3dd;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:700;margin-top:6px}
+  .rev{margin:10px 0 4px}
+  .rev h2{font-size:17px;margin:18px 0 6px;color:var(--ink)}
+  .rev p.hint{font-size:13px;color:var(--muted);margin:0 0 10px}
+  .revcard{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:9px;overflow:hidden}
+  .revcard summary{list-style:none;cursor:pointer;padding:12px 14px;font-weight:800;font-size:15px;display:flex;align-items:center;gap:8px}
+  .revcard summary::-webkit-details-marker{display:none}
+  .revcard summary:after{content:"＋";margin-right:auto;color:var(--teal);font-weight:700}
+  .revcard[open] summary:after{content:"−"}
+  .revcard ul{margin:0;padding:0 16px 12px 16px;list-style:none}
+  .revcard li{font-size:14px;line-height:1.8;padding:6px 0;border-top:1px dashed var(--line)}
+  .revcard li b{color:var(--teal)}
+  .revcard li span.k{color:var(--muted)}
+  .review ol{list-style-type:arabic-indic;padding-right:22px}
+  .review li{font-size:14.5px;line-height:1.9;margin-bottom:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="subject">اللغة الإنجليزية · أولى إعدادي · الترم الأول</div>
+    <div class="counter" id="counter"></div>
+  </div>
+  <div class="offline-tag">يعمل من غير نت · كل حاجة جوه الملف</div>
+  <div class="bar"><i id="prog"></i></div>
+
+  <div class="rev">
+    <h2>المراجعة السريعة</h2>
+    <p class="hint">دوس على الدرس يفتح أهم النقاط. اقراها الأول، وبعدين انزل تحت للاختبار.</p>
+        <details class="revcard"><summary>Unit 1: Life in a Digital World</summary><ul><li><span class="k">Adverbs of frequency (always, usually, never) come</span><br><b>before the main verb</b></li><li><span class="k">A darker screen setting that protects your eyes in low light</span><br><b>night mode</b></li><li><span class="k">A page on the internet with information or services</span><br><b>website</b></li><li><span class="k">Apps and websites where people share posts</span><br><b>social media</b></li><li><span class="k">To move a file from the internet to your device</span><br><b>download</b></li></ul></details>
+        <details class="revcard"><summary>Unit 2: Learning to Learn</summary><ul><li><span class="k">Learners who learn best by seeing pictures and charts</span><br><b>visual learners</b></li><li><span class="k">Learners who learn best by doing and moving</span><br><b>kinesthetic learners</b></li><li><span class="k">We use the present continuous for</span><br><b>actions happening now</b></li><li><span class="k">Learners who learn best by listening</span><br><b>auditory learners</b></li><li><span class="k">I ___ ride a bike. I never learned. (negative ability)</span><br><b>can't</b></li></ul></details>
+        <details class="revcard"><summary>Unit 3: Role Models</summary><ul><li><span class="k">Something important that you succeed in doing</span><br><b>achievement</b></li><li><span class="k">A person who thinks about other people's feelings</span><br><b>caring</b></li><li><span class="k">A person you admire and want to be like</span><br><b>role model</b></li><li><span class="k">Telling the truth even when it is difficult</span><br><b>honesty</b></li><li><span class="k">To make someone want to do something great</span><br><b>inspire</b></li></ul></details>
+        <details class="revcard"><summary>Unit 4: Smart Choices</summary><ul><li><span class="k">The first conditional is: if + present simple, ...</span><br><b>will + base verb</b></li><li><span class="k">You ___ eat too much sugar. (negative advice)</span><br><b>shouldn't</b></li><li><span class="k">If you study hard, you ___ the exam. (pass)</span><br><b>will pass</b></li><li><span class="k">You ___ study hard before the exam. (advice)</span><br><b>should</b></li><li><span class="k">He ___ ask the teacher for help. (advice)</span><br><b>should</b></li></ul></details>
+        <details class="revcard"><summary>Units 5-6: Future Dreams &amp; Global Citizens</summary><ul><li><span class="k">The world around us: air, water, plants and animals</span><br><b>environment</b></li><li><span class="k">A job that needs special training and education</span><br><b>profession</b></li><li><span class="k">A person who cares about the whole world</span><br><b>global citizen</b></li><li><span class="k">She ___ her aunt tomorrow. (plan)</span><br><b>is going to visit</b></li><li><span class="k">I ___ a doctor when I grow up. (plan)</span><br><b>am going to be</b></li></ul></details>
+  </div>
+
+  <h2 style="font-size:17px;margin:22px 0 6px">اختبر نفسك — ٢٥ سؤال</h2>
+  <div id="stage"></div>
+  <div class="foot">اختبر نفسك بعد المراجعة · تصحيح فوري ومراجعة الغلطات في الآخر</div>
+</div>
+
+<script>
+var QS = [{"u":"Unit 1: Life in a Digital World","q":"Adverbs of frequency (always, usually, never) come","o":["before the main verb","after the object","at the end only","before the subject"],"a":0,"w":""},{"u":"Unit 2: Learning to Learn","q":"Learners who learn best by seeing pictures and charts","o":["auditory learners","visual learners","kinesthetic learners","careless learners"],"a":1,"w":""},{"u":"Unit 3: Role Models","q":"Something important that you succeed in doing","o":["mistake","problem","achievement","risk"],"a":2,"w":""},{"u":"Unit 4: Smart Choices","q":"The first conditional is: if + present simple, ...","o":["would + base verb","past simple","will + base verb","to + base verb"],"a":2,"w":""},{"u":"Units 5-6: Future Dreams & Global Citizens","q":"The world around us: air, water, plants and animals","o":["environment","screen","award","rule"],"a":0,"w":""},{"u":"Unit 1: Life in a Digital World","q":"A darker screen setting that protects your eyes in low light","o":["download","search","night mode","email"],"a":2,"w":""},{"u":"Unit 2: Learning to Learn","q":"Learners who learn best by doing and moving","o":["visual learners","auditory learners","online learners","kinesthetic learners"],"a":3,"w":""},{"u":"Unit 3: Role Models","q":"A person who thinks about other people's feelings","o":["caring","careless","rude","silent"],"a":0,"w":""},{"u":"Unit 4: Smart Choices","q":"You ___ eat too much sugar. (negative advice)","o":["shouldn't","should","must","can"],"a":0,"w":""},{"u":"Units 5-6: Future Dreams & Global Citizens","q":"A job that needs special training and education","o":["profession","hobby","game","place"],"a":0,"w":""},{"u":"Unit 1: Life in a Digital World","q":"A page on the internet with information or services","o":["ebook","screen","download","website"],"a":3,"w":""},{"u":"Unit 2: Learning to Learn","q":"We use the present continuous for","o":["habits","actions happening now","past events","future plans only"],"a":1,"w":""},{"u":"Unit 3: Role Models","q":"A person you admire and want to be like","o":["geographer","visitor","role model","stranger"],"a":2,"w":""},{"u":"Unit 4: Smart Choices","q":"If you study hard, you ___ the exam. (pass)","o":["will pass","pass","passed","passing"],"a":0,"w":""},{"u":"Units 5-6: Future Dreams & Global Citizens","q":"A person who cares about the whole world","o":["geographer","careless person","stranger","global citizen"],"a":3,"w":""},{"u":"Unit 1: Life in a Digital World","q":"Apps and websites where people share posts","o":["smartboard","ebook","night mode","social media"],"a":3,"w":""},{"u":"Unit 2: Learning to Learn","q":"Learners who learn best by listening","o":["visual learners","kinesthetic learners","auditory learners","digital learners"],"a":2,"w":""},{"u":"Unit 3: Role Models","q":"Telling the truth even when it is difficult","o":["honesty","lying","cheating","carelessness"],"a":0,"w":""},{"u":"Unit 4: Smart Choices","q":"You ___ study hard before the exam. (advice)","o":["shouldn't","mustn't","can't","should"],"a":3,"w":""},{"u":"Units 5-6: Future Dreams & Global Citizens","q":"She ___ her aunt tomorrow. (plan)","o":["visits","is going to visit","visited","visiting"],"a":1,"w":""},{"u":"Unit 1: Life in a Digital World","q":"To move a file from the internet to your device","o":["download","search","email","upload"],"a":0,"w":""},{"u":"Unit 2: Learning to Learn","q":"I ___ ride a bike. I never learned. (negative ability)","o":["can","don't can","am not","can't"],"a":3,"w":""},{"u":"Unit 3: Role Models","q":"To make someone want to do something great","o":["inspire","ignore","refuse","forget"],"a":0,"w":""},{"u":"Unit 4: Smart Choices","q":"He ___ ask the teacher for help. (advice)","o":["shouldn't","should","mustn't","isn't"],"a":1,"w":""},{"u":"Units 5-6: Future Dreams & Global Citizens","q":"I ___ a doctor when I grow up. (plan)","o":["am going to be","was","am being","will being"],"a":0,"w":""}];
+QS.forEach(function(q){ if(!q.w) q.w = ''; });
+var PRAISE = ["شاطر!","برافو!","عاش!","تمام كده!","ممتاز!","حلو أوي!"];
+
+function ar(n){
+  var L = "0123456789", A = "٠١٢٣٤٥٦٧٨٩", s = "";
+  n = String(n);
+  for (var i=0;i<n.length;i++){ var j = L.indexOf(n.charAt(i)); s += (j >= 0 ? A.charAt(j) : n.charAt(i)); }
+  return s;
+}
+
+var idx = 0, correct = 0, answered = false, wrongs = [];
+var stage = document.getElementById("stage");
+var counter = document.getElementById("counter");
+var prog = document.getElementById("prog");
+
+function paintProgress(){
+  counter.textContent = "سؤال " + ar(idx+1) + " من " + ar(QS.length);
+  prog.style.width = ((idx)/QS.length*100) + "%";
+}
+
+function render(){
+  answered = false;
+  paintProgress();
+  var q = QS[idx];
+  var html = '<div class="card">';
+  html += '<p class="q">' + q.q + '</p>';
+  html += '<div class="opts">';
+  for (var i=0;i<q.o.length;i++){
+    html += '<button type="button" class="opt" data-i="'+i+'"><span class="mark">' + "أبجد".charAt(0) + '</span>' + q.o[i] + '</button>';
+  }
+  html += '</div>';
+  html += '<div class="fb" id="fb"></div>';
+  html += '<button type="button" class="next" id="next">السؤال اللي بعده ←</button>';
+  html += '</div>';
+  stage.innerHTML = html;
+
+  var opts = stage.querySelectorAll(".opt");
+  var letters = ["أ","ب","ج","د"];
+  for (var k=0;k<opts.length;k++){
+    opts[k].querySelector(".mark").textContent = letters[k] + ")";
+    opts[k].addEventListener("click", onPick);
+  }
+  document.getElementById("next").addEventListener("click", onNext);
+}
+
+function onPick(e){
+  if (answered) return;
+  answered = true;
+  var chosen = +e.currentTarget.getAttribute("data-i");
+  var q = QS[idx];
+  var opts = stage.querySelectorAll(".opt");
+  var fb = document.getElementById("fb");
+  var next = document.getElementById("next");
+
+  for (var i=0;i<opts.length;i++){
+    opts[i].disabled = true;
+    if (i === q.a) opts[i].classList.add("good");
+    else opts[i].classList.add("dim");
+  }
+
+  if (chosen === q.a){
+    correct++;
+    opts[chosen].classList.remove("dim");
+    opts[chosen].classList.add("good");
+    fb.className = "fb ok show";
+    fb.innerHTML = PRAISE[Math.floor(Math.random()*PRAISE.length)] + '<span class="why">' + q.w + '</span>';
+  } else {
+    opts[chosen].classList.remove("dim");
+    opts[chosen].classList.add("bad");
+    fb.className = "fb no show";
+    fb.innerHTML = 'مش مشكلة، شوف الإجابة الصح 👆<span class="why">' + q.w + '</span>';
+    wrongs.push({q:q, chosen:chosen});
+  }
+
+  next.textContent = (idx === QS.length-1) ? "شوف درجتك ←" : "السؤال اللي بعده ←";
+  next.classList.add("show");
+  prog.style.width = ((idx+1)/QS.length*100) + "%";
+  if (navigator.vibrate) { try{ navigator.vibrate(chosen===q.a?18:0); }catch(err){} }
+}
+
+function onNext(){
+  if (idx < QS.length-1){ idx++; render(); window.scrollTo(0,0); }
+  else showScore();
+}
+
+function showScore(){
+  counter.textContent = "خلصت";
+  prog.style.width = "100%";
+  var n = QS.length, pct = Math.round(correct/n*100);
+  var msg, sub;
+  if (correct >= n-2){ msg = "ممتاز جدًا يا بطل!"; sub = "انت جاهز للامتحان بالنتيجة دي."; }
+  else if (correct >= 19){ msg = "حلو أوي!"; sub = "شوية مراجعة على الغلطات وتبقى تمام."; }
+  else if (correct >= 13){ msg = "كويس، محتاج مراجعة"; sub = "راجع الأخطاء اللي تحت وحاول تاني."; }
+  else { msg = "يلا نراجع مع بعض"; sub = "متقلقش، اقرا الغلطات مرة واعمل الكويز تاني."; }
+
+  var html = '<div class="card"><div class="score">';
+  html += '<div class="big">' + ar(correct) + '</div>';
+  html += '<div class="of">من ' + ar(n) + ' سؤال</div>';
+  html += '<div class="msg">' + msg + '</div>';
+  html += '<div class="sub">' + sub + ' (' + ar(pct) + '٪)</div>';
+  html += '</div>';
+
+  if (wrongs.length){
+    html += '<div class="review"><h3>راجع دول تاني (' + ar(wrongs.length) + ')</h3><ol>';
+    for (var i=0;i<wrongs.length;i++){
+      var w = wrongs[i];
+      html += '<li>' + w.q.q + '<br><b>الإجابة الصح: ' + w.q.o[w.q.a] + '</b><br><span style="color:#5b6b78">' + w.q.w + '</span></li>';
+    }
+    html += '</ol></div>';
+  } else {
+    html += '<div class="review"><h3>ولا غلطة!</h3></div>';
+  }
+
+  html += '<button type="button" class="again" id="again">أعد الكويز من الأول</button>';
+  html += '</div>';
+  stage.innerHTML = html;
+  document.getElementById("again").addEventListener("click", function(){
+    idx = 0; correct = 0; wrongs = []; render(); window.scrollTo(0,0);
+  });
+  window.scrollTo(0,0);
+}
+
+render();
+
+</script>
+</body>
+</html>

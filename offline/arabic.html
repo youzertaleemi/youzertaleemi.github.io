@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<meta name="robots" content="noindex">
+<title>اللغة العربية — أولى إعدادي — الترم الأول — أوفلاين</title>
+<style>
+  :root{
+    --ink:#14202b; --muted:#5b6b78; --line:#e2e8ee;
+    --green:#0f8a4a; --green-soft:#e7f7ee;
+    --red:#c62828; --red-soft:#fdecec;
+    --teal:#0f766e; --teal-soft:#e6f4f2;
+    --bg:#f4f7f9; --card:#ffffff;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"Segoe UI","Tahoma","Noto Naskh Arabic","Arial",sans-serif;
+    font-size:20px; line-height:1.65;
+    padding:14px 12px calc(20px + env(safe-area-inset-bottom));
+  }
+  .wrap{max-width:640px; margin:0 auto}
+  .top{display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin-bottom:10px; flex-wrap:nowrap}
+  .subject{font-size:17px; font-weight:800; color:var(--teal); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .counter{font-size:16px; font-weight:700; color:var(--muted); white-space:nowrap; flex:0 0 auto}
+  .bar{height:10px; background:#dde6ec; border-radius:99px; overflow:hidden; margin-bottom:16px}
+  .bar > i{display:block; height:100%; width:0; background:var(--teal); border-radius:99px; transition:width .25s ease}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:18px; padding:18px 16px; box-shadow:0 1px 2px rgba(20,32,43,.05)}
+  .q{font-size:23px; font-weight:800; line-height:1.55; margin:0 0 16px}
+  .opts{display:grid; gap:11px}
+  .opt{
+    display:block; width:100%; text-align:right; cursor:pointer;
+    background:#fff; color:var(--ink);
+    border:2px solid var(--line); border-radius:14px;
+    padding:15px 14px; font-size:20px; font-weight:600; font-family:inherit; line-height:1.45;
+    min-height:58px;
+  }
+  .opt:active{transform:scale(.995)}
+  .opt .mark{font-weight:900; margin-inline-end:8px; color:var(--muted)}
+  .opt.good{background:var(--green-soft); border-color:var(--green); color:#0a5c33}
+  .opt.good .mark{color:var(--green)}
+  .opt.bad{background:var(--red-soft); border-color:var(--red); color:#8e1c1c}
+  .opt.bad .mark{color:var(--red)}
+  .opt.dim{opacity:.75}
+  .opt[disabled]{cursor:default}
+  .fb{margin-top:14px; border-radius:14px; padding:13px 14px; font-size:20px; font-weight:700; display:none}
+  .fb.show{display:block}
+  .fb.ok{background:var(--green-soft); color:#0a5c33; border:1px solid #bfe8ce}
+  .fb.no{background:var(--red-soft); color:#8e1c1c; border:1px solid #f6cfcf}
+  .fb .why{display:block; font-size:18px; font-weight:600; margin-top:6px; opacity:.95; line-height:1.5}
+  .next{
+    margin-top:14px; width:100%; border:0; border-radius:14px; cursor:pointer;
+    background:var(--teal); color:#fff; font-family:inherit;
+    font-size:21px; font-weight:800; padding:16px 14px; min-height:58px;
+    display:none;
+  }
+  .next.show{display:block}
+  .next:active{background:#0b5d57}
+  /* نتيجة */
+  .score{text-align:center; padding:8px 0 4px}
+  .score .big{font-size:54px; font-weight:900; color:var(--teal); line-height:1.15}
+  .score .of{font-size:21px; font-weight:700; color:var(--muted); margin-top:2px}
+  .score .msg{font-size:24px; font-weight:800; margin-top:10px}
+  .score .sub{font-size:19px; color:var(--muted); margin-top:6px}
+  .review{margin-top:18px; border-top:1px solid var(--line); padding-top:14px}
+  .review h3{font-size:20px; margin:0 0 10px}
+  .review li{font-size:18px; margin-bottom:12px; line-height:1.5}
+  .review b{color:var(--green)}
+  .again{
+    margin-top:16px; width:100%; border:2px solid var(--teal); background:#fff; color:var(--teal);
+    border-radius:14px; font-family:inherit; font-size:21px; font-weight:800; padding:15px; min-height:58px; cursor:pointer;
+  }
+  .foot{text-align:center; font-size:16px; color:var(--muted); margin-top:16px}
+
+  .offline-tag{display:inline-block;background:var(--teal-soft);color:var(--teal);border:1px solid #bfe3dd;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:700;margin-top:6px}
+  .rev{margin:10px 0 4px}
+  .rev h2{font-size:17px;margin:18px 0 6px;color:var(--ink)}
+  .rev p.hint{font-size:13px;color:var(--muted);margin:0 0 10px}
+  .revcard{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:9px;overflow:hidden}
+  .revcard summary{list-style:none;cursor:pointer;padding:12px 14px;font-weight:800;font-size:15px;display:flex;align-items:center;gap:8px}
+  .revcard summary::-webkit-details-marker{display:none}
+  .revcard summary:after{content:"＋";margin-right:auto;color:var(--teal);font-weight:700}
+  .revcard[open] summary:after{content:"−"}
+  .revcard ul{margin:0;padding:0 16px 12px 16px;list-style:none}
+  .revcard li{font-size:14px;line-height:1.8;padding:6px 0;border-top:1px dashed var(--line)}
+  .revcard li b{color:var(--teal)}
+  .revcard li span.k{color:var(--muted)}
+  .review ol{list-style-type:arabic-indic;padding-right:22px}
+  .review li{font-size:14.5px;line-height:1.9;margin-bottom:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="subject">اللغة العربية · أولى إعدادي · الترم الأول</div>
+    <div class="counter" id="counter"></div>
+  </div>
+  <div class="offline-tag">يعمل من غير نت · كل حاجة جوه الملف</div>
+  <div class="bar"><i id="prog"></i></div>
+
+  <div class="rev">
+    <h2>المراجعة السريعة</h2>
+    <p class="hint">دوس على الدرس يفتح أهم النقاط. اقراها الأول، وبعدين انزل تحت للاختبار.</p>
+        <details class="revcard"><summary>النحو: الفعل اللازم والمتعدي</summary><ul><li><span class="k">الفعل اللازم</span><br><b>يكتفي بفاعله ولا ينصب مفعولًا به</b></li><li><span class="k">الفعل المتعدي يحتاج</span><br><b>فاعلًا ومفعولًا به</b></li><li><span class="k">الفعل اللازم</span><br><b>لا يقبل المفعول به</b></li><li><span class="k">الفعل المتعدي</span><br><b>ينصب مفعولًا به</b></li><li><span class="k">(كتب) فعل</span><br><b>متعدٍ</b></li></ul></details>
+        <details class="revcard"><summary>النحو: الفعل المجرد والمزيد</summary><ul><li><span class="k">عدد حروف الفعل المجرد الثلاثي</span><br><b>ثلاثة أحرف</b></li><li><span class="k">ميزان الفعل المجرد الثلاثي</span><br><b>فَعَلَ</b></li><li><span class="k">الفعل المزيد</span><br><b>ما زيد على أصوله حرف أو أكثر</b></li><li><span class="k">الفعل المجرد</span><br><b>ما كانت جميع حروفه أصلية</b></li><li><span class="k">(درّس) فعل</span><br><b>مزيد بحرف (التضعيف)</b></li></ul></details>
+        <details class="revcard"><summary>النحو: أنواع الفعل الصحيح</summary><ul><li><span class="k">الفعل الصحيح</span><br><b>ما خلت حروفه الأصلية من حروف العلة</b></li><li><span class="k">الفعل المهموز</span><br><b>ما كان أحد حروفه الأصلية همزة</b></li><li><span class="k">الفعل المضعف الثلاثي</span><br><b>يتكرر فيه الحرف الأخير</b></li><li><span class="k">الفعل السالم</span><br><b>ما خلا من الهمزة والتضعيف</b></li><li><span class="k">الفعل المضعف</span><br><b>ما كان في أحد حروفه تضعيف</b></li></ul></details>
+        <details class="revcard"><summary>النحو: الفعل المعتل وظن وأخواتها</summary><ul><li><span class="k">في جملة (ظننت الجوَّ باردًا) كلمة (باردًا)</span><br><b>مفعول به ثانٍ</b></li><li><span class="k">الفعل المعتل</span><br><b>ما كان أحد حروفه الأصلية حرف علة</b></li><li><span class="k">الفعل المثال</span><br><b>ما كان أوله حرف علة</b></li><li><span class="k">الفعل الأجوف</span><br><b>ما كان وسطه حرف علة</b></li><li><span class="k">الفعل الناقص</span><br><b>ما كان آخره حرف علة</b></li></ul></details>
+        <details class="revcard"><summary>الإملاء: الهمزة المتوسطة والنصوص</summary><ul><li><span class="k">تكتب الهمزة المتوسطة على الواو إذا كانت</span><br><b>مضمومة وما قبلها غير مكسور</b></li><li><span class="k">تكتب الهمزة المتوسطة على الألف إذا كانت</span><br><b>مفتوحة وما قبلها مفتوح</b></li><li><span class="k">نص (أسطورة مصرية) يتحدث عن</span><br><b>البطل أحمد الفاسي</b></li><li><span class="k">الوحدة الأولى في منهج الترم الأول عنوانها</span><br><b>أنا مصري</b></li><li><span class="k">قصيدة (شباب اليوم.. صلاح الغد) لـ</span><br><b>إبراهيم ناجي</b></li></ul></details>
+  </div>
+
+  <h2 style="font-size:17px;margin:22px 0 6px">اختبر نفسك — ٢٥ سؤال</h2>
+  <div id="stage"></div>
+  <div class="foot">اختبر نفسك بعد المراجعة · تصحيح فوري ومراجعة الغلطات في الآخر</div>
+</div>
+
+<script>
+var QS = [{"u":"النحو: الفعل اللازم والمتعدي","q":"الفعل اللازم","o":["يكتفي بفاعله ولا ينصب مفعولًا به","ينصب مفعولًا به دائمًا","يحتاج مفعولين","لا يحتاج فاعلًا"],"a":0,"w":""},{"u":"النحو: الفعل المجرد والمزيد","q":"عدد حروف الفعل المجرد الثلاثي","o":["أربعة أحرف","خمسة أحرف","حرفان","ثلاثة أحرف"],"a":3,"w":""},{"u":"النحو: أنواع الفعل الصحيح","q":"الفعل الصحيح","o":["ما كان وسطه حرف علة","ما كان آخره حرف علة","ما خلت حروفه الأصلية من حروف العلة","ما كان أوله همزة"],"a":2,"w":""},{"u":"النحو: الفعل المعتل وظن وأخواتها","q":"في جملة (ظننت الجوَّ باردًا) كلمة (باردًا)","o":["مفعول به أول","فاعل","مفعول به ثانٍ","خبر مرفوع"],"a":2,"w":""},{"u":"الإملاء: الهمزة المتوسطة والنصوص","q":"تكتب الهمزة المتوسطة على الواو إذا كانت","o":["مكسورة وما قبلها مكسور","مفتوحة وما قبلها مفتوح","مضمومة وما قبلها غير مكسور","ساكنة"],"a":2,"w":""},{"u":"النحو: الفعل اللازم والمتعدي","q":"الفعل المتعدي يحتاج","o":["فاعلًا فقط","مفعولين دائمًا","لا شيء","فاعلًا ومفعولًا به"],"a":3,"w":""},{"u":"النحو: الفعل المجرد والمزيد","q":"ميزان الفعل المجرد الثلاثي","o":["فَعَلَ","فَعَّلَ","أَفْعَلَ","اسْتَفْعَلَ"],"a":0,"w":""},{"u":"النحو: أنواع الفعل الصحيح","q":"الفعل المهموز","o":["ما كان مضعفًا","ما كان أحد حروفه الأصلية همزة","ما كان سالمًا","ما كان معتلًا"],"a":1,"w":""},{"u":"النحو: الفعل المعتل وظن وأخواتها","q":"الفعل المعتل","o":["ما كان سالمًا","ما كان مهموزًا","ما كان مضعفًا","ما كان أحد حروفه الأصلية حرف علة"],"a":3,"w":""},{"u":"الإملاء: الهمزة المتوسطة والنصوص","q":"تكتب الهمزة المتوسطة على الألف إذا كانت","o":["مكسورة","مفتوحة وما قبلها مفتوح","مضمومة وما قبلها مضموم","ساكنة"],"a":1,"w":""},{"u":"النحو: الفعل المجرد والمزيد","q":"الفعل المزيد","o":["ما كانت حروفه أصلية","ما كان لازمًا فقط","ما زيد على أصوله حرف أو أكثر","ما كان صحيحًا فقط"],"a":2,"w":""},{"u":"النحو: أنواع الفعل الصحيح","q":"الفعل المضعف الثلاثي","o":["يكون أوله همزة","يتكرر فيه الحرف الأخير","يكون وسطه علة","يكون آخره علة"],"a":1,"w":""},{"u":"النحو: الفعل المعتل وظن وأخواتها","q":"الفعل المثال","o":["ما كان أوله حرف علة","ما كان وسطه حرف علة","ما كان آخره حرف علة","ما كان مهموزًا"],"a":0,"w":""},{"u":"الإملاء: الهمزة المتوسطة والنصوص","q":"نص (أسطورة مصرية) يتحدث عن","o":["البطل أحمد الفاسي","أحمد زويل","ابن النفيس","إبراهيم ناجي"],"a":0,"w":""},{"u":"النحو: الفعل اللازم والمتعدي","q":"الفعل المتعدي","o":["لا ينصب مفعولًا به","ينصب مفعولًا به","لا يحتاج فاعلًا","يعمل عمل كان"],"a":1,"w":""},{"u":"النحو: الفعل المجرد والمزيد","q":"الفعل المجرد","o":["ما زيد على أصوله حرف","ما كانت جميع حروفه أصلية","ما حُذف منه حرف","ما كان معتلًا فقط"],"a":1,"w":""},{"u":"النحو: أنواع الفعل الصحيح","q":"الفعل السالم","o":["ما خلا من الهمزة والتضعيف","ما كان مهموزًا","ما كان مضعفًا","ما كان معتلًا"],"a":0,"w":""},{"u":"النحو: الفعل المعتل وظن وأخواتها","q":"الفعل الأجوف","o":["ما كان أوله حرف علة","ما كان وسطه حرف علة","ما كان آخره حرف علة","ما كان مضعفًا"],"a":1,"w":""},{"u":"الإملاء: الهمزة المتوسطة والنصوص","q":"الوحدة الأولى في منهج الترم الأول عنوانها","o":["أنا مصري","أصنع مستقبلي","مواقف إنسانية","أبطال مصر"],"a":0,"w":""},{"u":"النحو: الفعل اللازم والمتعدي","q":"(كتب) فعل","o":["لازم","معتل","مضعف فقط","متعدٍ"],"a":3,"w":""},{"u":"النحو: الفعل المجرد والمزيد","q":"(درّس) فعل","o":["مجرد","مزيد بحرف (التضعيف)","مزيد بثلاثة أحرف","مزيد بحرفين مختلفين"],"a":1,"w":""},{"u":"النحو: أنواع الفعل الصحيح","q":"الفعل المضعف","o":["ما كان مهموزًا","ما كان سالمًا","ما كان في أحد حروفه تضعيف","ما كان ناقصًا"],"a":2,"w":""},{"u":"النحو: الفعل المعتل وظن وأخواتها","q":"الفعل الناقص","o":["ما كان أوله حرف علة","ما كان وسطه حرف علة","ما كان آخره حرف علة","ما كان مهموزًا"],"a":2,"w":""},{"u":"الإملاء: الهمزة المتوسطة والنصوص","q":"قصيدة (شباب اليوم.. صلاح الغد) لـ","o":["فاروق جويدة","أحمد شوقي","العقاد","إبراهيم ناجي"],"a":3,"w":""},{"u":"النحو: الفعل اللازم والمتعدي","q":"(قرأ) فعل","o":["لازم","متعدٍ","أجوف","مضعف"],"a":1,"w":""}];
+QS.forEach(function(q){ if(!q.w) q.w = ''; });
+var PRAISE = ["شاطر!","برافو!","عاش!","تمام كده!","ممتاز!","حلو أوي!"];
+
+function ar(n){
+  var L = "0123456789", A = "٠١٢٣٤٥٦٧٨٩", s = "";
+  n = String(n);
+  for (var i=0;i<n.length;i++){ var j = L.indexOf(n.charAt(i)); s += (j >= 0 ? A.charAt(j) : n.charAt(i)); }
+  return s;
+}
+
+var idx = 0, correct = 0, answered = false, wrongs = [];
+var stage = document.getElementById("stage");
+var counter = document.getElementById("counter");
+var prog = document.getElementById("prog");
+
+function paintProgress(){
+  counter.textContent = "سؤال " + ar(idx+1) + " من " + ar(QS.length);
+  prog.style.width = ((idx)/QS.length*100) + "%";
+}
+
+function render(){
+  answered = false;
+  paintProgress();
+  var q = QS[idx];
+  var html = '<div class="card">';
+  html += '<p class="q">' + q.q + '</p>';
+  html += '<div class="opts">';
+  for (var i=0;i<q.o.length;i++){
+    html += '<button type="button" class="opt" data-i="'+i+'"><span class="mark">' + "أبجد".charAt(0) + '</span>' + q.o[i] + '</button>';
+  }
+  html += '</div>';
+  html += '<div class="fb" id="fb"></div>';
+  html += '<button type="button" class="next" id="next">السؤال اللي بعده ←</button>';
+  html += '</div>';
+  stage.innerHTML = html;
+
+  var opts = stage.querySelectorAll(".opt");
+  var letters = ["أ","ب","ج","د"];
+  for (var k=0;k<opts.length;k++){
+    opts[k].querySelector(".mark").textContent = letters[k] + ")";
+    opts[k].addEventListener("click", onPick);
+  }
+  document.getElementById("next").addEventListener("click", onNext);
+}
+
+function onPick(e){
+  if (answered) return;
+  answered = true;
+  var chosen = +e.currentTarget.getAttribute("data-i");
+  var q = QS[idx];
+  var opts = stage.querySelectorAll(".opt");
+  var fb = document.getElementById("fb");
+  var next = document.getElementById("next");
+
+  for (var i=0;i<opts.length;i++){
+    opts[i].disabled = true;
+    if (i === q.a) opts[i].classList.add("good");
+    else opts[i].classList.add("dim");
+  }
+
+  if (chosen === q.a){
+    correct++;
+    opts[chosen].classList.remove("dim");
+    opts[chosen].classList.add("good");
+    fb.className = "fb ok show";
+    fb.innerHTML = PRAISE[Math.floor(Math.random()*PRAISE.length)] + '<span class="why">' + q.w + '</span>';
+  } else {
+    opts[chosen].classList.remove("dim");
+    opts[chosen].classList.add("bad");
+    fb.className = "fb no show";
+    fb.innerHTML = 'مش مشكلة، شوف الإجابة الصح 👆<span class="why">' + q.w + '</span>';
+    wrongs.push({q:q, chosen:chosen});
+  }
+
+  next.textContent = (idx === QS.length-1) ? "شوف درجتك ←" : "السؤال اللي بعده ←";
+  next.classList.add("show");
+  prog.style.width = ((idx+1)/QS.length*100) + "%";
+  if (navigator.vibrate) { try{ navigator.vibrate(chosen===q.a?18:0); }catch(err){} }
+}
+
+function onNext(){
+  if (idx < QS.length-1){ idx++; render(); window.scrollTo(0,0); }
+  else showScore();
+}
+
+function showScore(){
+  counter.textContent = "خلصت";
+  prog.style.width = "100%";
+  var n = QS.length, pct = Math.round(correct/n*100);
+  var msg, sub;
+  if (correct >= n-2){ msg = "ممتاز جدًا يا بطل!"; sub = "انت جاهز للامتحان بالنتيجة دي."; }
+  else if (correct >= 19){ msg = "حلو أوي!"; sub = "شوية مراجعة على الغلطات وتبقى تمام."; }
+  else if (correct >= 13){ msg = "كويس، محتاج مراجعة"; sub = "راجع الأخطاء اللي تحت وحاول تاني."; }
+  else { msg = "يلا نراجع مع بعض"; sub = "متقلقش، اقرا الغلطات مرة واعمل الكويز تاني."; }
+
+  var html = '<div class="card"><div class="score">';
+  html += '<div class="big">' + ar(correct) + '</div>';
+  html += '<div class="of">من ' + ar(n) + ' سؤال</div>';
+  html += '<div class="msg">' + msg + '</div>';
+  html += '<div class="sub">' + sub + ' (' + ar(pct) + '٪)</div>';
+  html += '</div>';
+
+  if (wrongs.length){
+    html += '<div class="review"><h3>راجع دول تاني (' + ar(wrongs.length) + ')</h3><ol>';
+    for (var i=0;i<wrongs.length;i++){
+      var w = wrongs[i];
+      html += '<li>' + w.q.q + '<br><b>الإجابة الصح: ' + w.q.o[w.q.a] + '</b><br><span style="color:#5b6b78">' + w.q.w + '</span></li>';
+    }
+    html += '</ol></div>';
+  } else {
+    html += '<div class="review"><h3>ولا غلطة!</h3></div>';
+  }
+
+  html += '<button type="button" class="again" id="again">أعد الكويز من الأول</button>';
+  html += '</div>';
+  stage.innerHTML = html;
+  document.getElementById("again").addEventListener("click", function(){
+    idx = 0; correct = 0; wrongs = []; render(); window.scrollTo(0,0);
+  });
+  window.scrollTo(0,0);
+}
+
+render();
+
+</script>
+</body>
+</html>

@@ -105,10 +105,11 @@
   .fb.no{background:var(--red-soft); color:#8a1d16; border:1px solid #f4cdc9}
   .fb .why{display:block; font-size:16px; font-weight:600; margin-top:6px; line-height:1.6; opacity:.95}
   .next{
-    margin-top:13px; width:100%; border:0; border-radius:13px; cursor:pointer;
+    display:none; margin-top:13px; width:100%; border:0; border-radius:13px; cursor:pointer;
     background:#111214; color:#fff; font-family:inherit; font-size:19px; font-weight:900;
     padding:15px 13px; min-height:56px;
   }
+  .next.show{display:block}
   .next:active{background:#000}
   .score{text-align:center; padding:6px 0 2px}
   .score .big{font-size:56px; font-weight:900; color:var(--gold); line-height:1.1}
@@ -512,6 +513,7 @@ function pick(e){
     fb.innerHTML = 'مش مشكلة، شوف الإجابة الصح 👆<span class="why">' + q.w + '</span>';
     wrongs.push({q:q});
   }
+  next.classList.add("show");
   next.textContent = (idx === SETS[setIdx].qs.length-1) ? "شوف درجتك ←" : "السؤال اللي بعده ←";
   prog.style.width = ((idx+1)/SETS[setIdx].qs.length*100) + "%";
   if (navigator.vibrate){ try{ navigator.vibrate(chosen===q.a?18:0); }catch(err){} }

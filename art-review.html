@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d0e10">
+<title>مراجعة التربية الفنية — أولى إعدادي — الترم الأول</title>
+<meta name="description" content="مراجعة ليلة الامتحان في التربية الفنية لأولى إعدادي: كروت النظري + أسئلة بتصحيح فوري + الجزء العملي.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#111214; --ink-soft:#3c3f44; --muted:#6b6f76;
+    --gold:#a8801f; --gold-bright:#c9a227; --gold-soft:#fbf5e4;
+    --line:#e7e2d6; --paper:#ffffff; --soft:#faf8f2;
+    --green:#0f7a3d; --green-soft:#e8f6ee; --red:#b3261e; --red-soft:#fdecea;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:"Cairo","Segoe UI","Tahoma","Noto Kufi Arabic",sans-serif;
+    font-size:19px; line-height:1.7;
+    padding:0 0 calc(26px + env(safe-area-inset-bottom));
+  }
+  .wrap{max-width:660px; margin:0 auto; padding:0 13px}
+  a{color:var(--gold); text-decoration:none}
+
+  /* ===== الهيدر ===== */
+  header{background:#0d0e10; color:#fff; padding:18px 0 14px; border-bottom:3px solid var(--gold-bright)}
+  header .wrap{padding:0 13px}
+  .kicker{font-size:15px; font-weight:700; color:var(--gold-bright); letter-spacing:.5px}
+  h1{font-size:27px; font-weight:900; line-height:1.35; margin:6px 0 6px}
+  .sub{font-size:16px; color:#cfd2d6; font-weight:400}
+  .badge{display:inline-block; margin-top:10px; background:var(--gold-bright); color:#161616; font-weight:900; font-size:15px; padding:5px 12px; border-radius:99px}
+
+  /* ===== التنقل ===== */
+  nav{position:sticky; top:0; z-index:9; background:#fff; border-bottom:1px solid var(--line); padding:9px 0}
+  nav .wrap{display:flex; gap:8px; overflow-x:auto; scrollbar-width:none}
+  nav .wrap::-webkit-scrollbar{display:none}
+  nav a{
+    flex:0 0 auto; font-size:16px; font-weight:800; color:var(--ink);
+    border:2px solid var(--line); border-radius:99px; padding:7px 15px; background:#fff; white-space:nowrap;
+  }
+  nav a.gold{border-color:var(--gold-bright); background:var(--gold-soft); color:#6d5210}
+
+  /* ===== عناوين الأقسام ===== */
+  section{padding-top:26px}
+  h2{font-size:24px; font-weight:900; margin:0 0 4px; display:flex; align-items:center; gap:9px}
+  h2::before{content:""; width:9px; height:26px; background:var(--gold-bright); border-radius:3px; display:inline-block; flex:0 0 auto}
+  .hint{font-size:16px; color:var(--muted); margin:0 0 14px}
+
+  /* ===== الكروت ===== */
+  details.card{
+    background:#fff; border:1px solid var(--line); border-radius:16px;
+    margin-bottom:11px; overflow:hidden; box-shadow:0 1px 2px rgba(17,18,20,.04);
+  }
+  details.card[open]{border-color:var(--gold-bright); box-shadow:0 2px 8px rgba(168,128,31,.10)}
+  details.card > summary{
+    list-style:none; cursor:pointer; padding:14px 15px;
+    display:flex; align-items:center; gap:12px; font-weight:800; font-size:19px; line-height:1.45;
+  }
+  details.card > summary::-webkit-details-marker{display:none}
+  .num{
+    flex:0 0 auto; width:34px; height:34px; border-radius:50%;
+    border:2px solid var(--gold-bright); color:var(--gold); background:var(--gold-soft);
+    display:flex; align-items:center; justify-content:center; font-size:16px; font-weight:900;
+  }
+  details.card[open] .num{background:var(--gold-bright); color:#161616}
+  .body{padding:0 15px 15px; font-size:18px; line-height:1.75; color:var(--ink-soft)}
+  .body p{margin:0 0 9px}
+  .body ul{margin:0 0 9px; padding-inline-start:20px}
+  .body li{margin-bottom:5px}
+  .body b{color:var(--ink)}
+  .tag{display:inline-block; font-size:13px; font-weight:800; padding:2px 9px; border-radius:99px; background:#f2f0ea; color:var(--muted); margin-inline-start:6px; vertical-align:middle}
+  .tag.moz{background:#eef1f7; color:#4a5a75}
+  .tag.gen{background:#f3f3f3; color:#5f6368}
+
+  /* ===== الكويز ===== */
+  .quizbox{background:var(--soft); border:1px solid var(--line); border-radius:18px; padding:14px}
+  .qtop{display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin-bottom:9px}
+  .qtop .lbl{font-size:15px; font-weight:800; color:var(--gold)}
+  .qtop .counter{font-size:15px; font-weight:800; color:var(--muted)}
+  .bar{height:9px; background:#e6e2d8; border-radius:99px; overflow:hidden; margin-bottom:15px}
+  .bar > i{display:block; height:100%; width:0; background:var(--gold-bright); border-radius:99px; transition:width .25s ease}
+  .qcard{background:#fff; border:1px solid var(--line); border-radius:16px; padding:16px 14px}
+  .q{font-size:21px; font-weight:800; line-height:1.6; margin:0 0 14px}
+  .opts{display:grid; gap:10px}
+  .opt{
+    display:block; width:100%; text-align:right; cursor:pointer;
+    background:#fff; color:var(--ink); border:2px solid var(--line); border-radius:13px;
+    padding:14px 13px; font-size:18px; font-weight:700; font-family:inherit; line-height:1.5; min-height:56px;
+  }
+  .opt .mark{font-weight:900; margin-inline-end:8px; color:var(--muted)}
+  .opt.good{background:var(--green-soft); border-color:var(--green); color:#0a5c2e}
+  .opt.good .mark{color:var(--green)}
+  .opt.bad{background:var(--red-soft); border-color:var(--red); color:#8a1d16}
+  .opt.bad .mark{color:var(--red)}
+  .opt.dim{opacity:.72}
+  .opt[disabled]{cursor:default}
+  .fb{margin-top:13px; border-radius:13px; padding:12px 13px; font-size:18px; font-weight:800; display:none}
+  .fb.show{display:block}
+  .fb.ok{background:var(--green-soft); color:#0a5c2e; border:1px solid #bfe3cd}
+  .fb.no{background:var(--red-soft); color:#8a1d16; border:1px solid #f4cdc9}
+  .fb .why{display:block; font-size:16px; font-weight:600; margin-top:6px; line-height:1.6; opacity:.95}
+  .next{
+    margin-top:13px; width:100%; border:0; border-radius:13px; cursor:pointer;
+    background:#111214; color:#fff; font-family:inherit; font-size:19px; font-weight:900;
+    padding:15px 13px; min-height:56px;
+  }
+  .next:active{background:#000}
+  .score{text-align:center; padding:6px 0 2px}
+  .score .big{font-size:56px; font-weight:900; color:var(--gold); line-height:1.1}
+  .score .of{font-size:18px; font-weight:800; color:var(--muted); margin-top:2px}
+  .score .msg{font-size:23px; font-weight:900; margin-top:10px}
+  .score .pct{font-size:17px; color:var(--muted); margin-top:4px}
+  .review{margin-top:16px; border-top:1px solid var(--line); padding-top:13px}
+  .review h3{font-size:19px; margin:0 0 9px}
+  .review ol{padding-inline-start:20px; margin:0}
+  .review li{font-size:17px; margin-bottom:12px; line-height:1.6; color:var(--ink-soft)}
+  .review b{color:var(--green)}
+  .btn2{
+    margin-top:12px; width:100%; border:2px solid #111214; background:#fff; color:#111214;
+    border-radius:13px; font-family:inherit; font-size:19px; font-weight:900; padding:14px; min-height:56px; cursor:pointer;
+  }
+  .btn2.gold{border-color:var(--gold-bright); background:var(--gold-soft); color:#6d5210}
+
+  /* ===== العملي ===== */
+  .pcard{background:#fff; border:1px solid var(--line); border-radius:16px; padding:15px 14px; margin-bottom:12px}
+  .pcard h3{font-size:20px; font-weight:900; margin:0 0 10px; display:flex; align-items:center; gap:8px}
+  .pcard h3 .dot{width:8px; height:8px; border-radius:50%; background:var(--gold-bright); flex:0 0 auto}
+  .pcard ul{padding-inline-start:22px; margin:0}
+  .pcard li{margin-bottom:7px; font-size:18px; line-height:1.6}
+  .check{list-style:none; padding:0; margin:0}
+  .check li{display:flex; align-items:flex-start; gap:10px; margin-bottom:8px}
+  .check input{width:22px; height:22px; margin-top:3px; accent-color:var(--gold); flex:0 0 auto}
+  .check label{font-size:18px; line-height:1.55; cursor:pointer}
+  .steps{counter-reset:st; list-style:none; padding:0; margin:0}
+  .steps li{counter-increment:st; position:relative; padding-inline-start:42px; margin-bottom:12px; font-size:18px; line-height:1.6}
+  .steps li::before{
+    content:counter(st, arabic-indic); position:absolute; inset-inline-start:0; top:0;
+    width:30px; height:30px; border-radius:50%; background:#111214; color:var(--gold-bright);
+    display:flex; align-items:center; justify-content:center; font-weight:900; font-size:15px;
+  }
+  .note{background:var(--gold-soft); border:1px solid #ecdfb6; border-radius:14px; padding:12px 13px; font-size:16px; line-height:1.65; color:#5d4a14}
+  .foot{text-align:center; font-size:14px; color:var(--muted); margin-top:26px; line-height:1.7; border-top:1px solid var(--line); padding-top:14px}
+  .foot a{font-weight:800}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="kicker">يوزر تعليمي · أولى إعدادي</div>
+    <h1>التربية الفنية — مراجعة الترم الأول</h1>
+    <div class="sub">مراجعة ليلة واحدة: النظري كروت، الأسئلة بتصحيح فوري، والعملي خطوة بخطوة.</div>
+    <div class="badge">الامتحان: نظري + عملي</div>
+  </div>
+</header>
+
+<nav>
+  <div class="wrap">
+    <a class="gold" href="#cards">١ · النظري (كروت)</a>
+    <a href="#quiz">٢ · الأسئلة</a>
+    <a href="#practical">٣ · العملي</a>
+    <a href="#plan">٤ · خطة الليلة</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<!-- ================= الكروت ================= -->
+<section id="cards">
+  <h2>النظري — ١٥ نقطة</h2>
+  <p class="hint">دوس على أي كارت يفتحلك الشرح. اقرا العنوان، افتكر الإجابة، وبعدين افتح واتأكد.</p>
+
+  <details class="card" open>
+    <summary><span class="num">١</span><span>الفن المصري القديم — يعني إيه؟</span></summary>
+    <div class="body">
+      <p>هو <b>الرسم والنحت والعمارة</b> اللي أنتجتها حضارة مصر القديمة.</p>
+      <p>يعني الفن عند المصري القديم مكانش تسلية وبس، كان جزء من حياته ومعتقده.</p>
+      <span class="tag moz">من مقرر الثقافة الفنية</span>
+    </div>
+  </details>
+
+  <details class="card">
+    <summary><span class="num">٢</span><span>علاقة الفن بالعقيدة (البعث والخلود)</span></summary>
+    <div class="body">
+      <p>الفن المصري القديم ارتبط بشكل جوهري بـ<b>العقيدة الدينية</b>، وتحديدًا عقيدة <b>البعث والخلود بعد الموت</b>.</p>
+      <p>عشان كده لقينا في المقابر صور ونقوش وحلي وأدوات بتتحط مع الميت — لأنه كان بيعتقد إنه هيحتاجها بعد الموت.</p>
+      <span class="tag moz">من مقرر الثقافة الفنية</span>
+    </div>
+  </details>
+
+  <details class="card">
+    <summary><span class="num">٣</span><span>أهرامات الجيزة — عصر الدولة القديمة</span></summary>
+    <div class="body">
+      <p>أهرامات الجيزة للملوك <b>خوفو وخفرع ومنكاورع</b> من أعظم إبداعات فنون <b>العمارة</b> في <b>عصر الدولة القديمة</b>.</p>
+      <p>خد بالك: لو جاء سؤال بيقول «الدولة الحديثة» تبقى العبارة <b>خطأ</b> — الهرم مرتبط بالدولة القديمة.</p>
+      <span class="tag moz">من مقرر الثقافة الفنية</span>
+    </div>
+  </details>
+
+  <details class="card">
+    <summary><span class="num">٤</span><span>فن الحلي في مصر القديمة</span></summary>
+    <div class="body">
+      <p>من الأحجار اللي استخدموها في <b>تطعيم الحلي</b>: <b>العقيق</b> و<b>الفلسبار</b>.</p>
+      <p>ومن طرق تصنيع الحلي: <b>الطلاء بالمينا</b>، و<b>التفريغ</b>، و<b>التحبيب (التقبيب)</b>.</p>
+      <p>وأشهر كنوز الحلي والمجوهرات: <b>مقبرة الملك توت عنخ آمون</b>.</p>
+      <span class="tag moz">من مقرر الثقافة الفنية</span>
+    </div>
+  </details>
+
+  <details class="card">
+    <summary><span class="num">٥</span><span>الفخار</span></summary>
+    <div class="body">
+      <p>الفخار من أقدم الفنون اللي عملها المصري القديم، واللي غيّر صناعته إنه اخترع <b>عجلة الفخار</b> — خلت الشكل أدق وأسرع في التنفيذ.</p>
+      <p>في الامتحان بييجي غالبًا في صورة «صح أو خطأ» أو اختيار من متعدد عن أدوات/طرق الصناعة.</p>
+      <span class="tag gen">أساسيات متكررة في المراجعات</span>
+    </div>
+  </details>
+
+  <details class="card">
+    <summary><span class="num">٦</span><span>القيم الجمالية: الإيقاع</span></summary>
+    <div class="body">
+      <p><b>الإيقاع</b> = ترديد الحركة بصورة منتظمة، بيجمع بين <b>الوحدة</b> و<b>التغير</b>.</p>
+      <p>وبيتحقق بأربع قيم فرعية: <b>التكرار</b>، <b>التدرج</b>، <b>التنوع</b>، <b>الاستمرار</b>.</p>
+      <p>وهو من أهم القيم الفنية في الفن المصري القديم — ظهر في تكرار الأشكال وتنوع أحجامها وارتفاعاتها وحركة الأشخاص.</p>
+      <span class="tag moz">من مقرر الثقافة الفنية</span>
+    </div>
+  </details>
+
+  <details class="card">
+    <summary><span class="num">٧</span><span>التوازن والوحدة</span></summary>
+    <div class="body">
+      <p><b>التوازن</b>: ترتيب العناصر بحيث يكمل كل منها الآخر — وبيتحقق عن طريق <b>التقابل</b>، يعني تحط العناصر غير المشابهة قدام بعض بشكل منسجم.</p>
+      <p><b>الوحدة</b>: إن العمل الفني تترابط أجزاؤه وتخضع كل التفاصيل لنظام واحد متآلف، فتقدر تدركه كوحدة واحدة.</p>
+      <span class="tag moz">من مقرر الثقافة الفنية</span>
+    </div>
+  </details>
+
+  <details class="card">
+    <summary><span class="num">٨</span><span>عناصر العمل الفني</span></summary>
+    <div class="body">
+      <p>أي عمل فني مبني على عناصر: <b>النقطة</b>، <b>الخط</b>، <b>المساحة</b>، <b>الملمس</b>، <b>اللون</b>.</p>
+      <p>ومعاها قيم فنية زي <b>الاتزان</b> و<b>التوافق</b> بتنظّم العلاقة بين العناصر.</p>
+      <span class="tag gen">أساسيات الرسم</span>
+    </div>
+  </details>
+
+  <details class="card">
+    <summary><span class="num">٩</span><span>النقطة والخط</span></summary>
+    <div class="body">
+      <p><b>النقطة</b>: أبسط عناصر العمل الفني، وهي البداية اللي منها تتكوّن الخطوط والمساحات. موجودة في الطبيعة.</p>
+      <p><b>الخط</b>: الأثر الناتج عن <b>نقطة متحركة</b> أو مجموعة نقاط متلاصقة.</p>
+      <p>أنواعه: <b>مستقيم</b>، <b>منحنى</b>، <b>منكسر</b> — وكمان: رفيع، سميك، موجي، زجزاج (متعرج)، حلزوني.</p>
+      <p>والخط بيلعب دور مهم في تكوين <b>الأشكال والمساحات</b>.</p>
+      <span class="tag gen">أساسيات الرسم</span>
+    </div>
+  </details>
+
+  <details class="card">
+    <summary><span class="num">١٠</span><span>المساحة والملمس</span></summary>
+    <div class="body">
+      <p><b>المساحة</b>: الحيز اللي بيشغله الشكل في العمل الفني — أو البقعة الناتجة عن رسم خطوط.</p>
+      <p><b>الملمس</b>: صفة السطح — منها <b>ناعم</b> و<b>خشن</b> و<b>صلب</b>. وبيبان في الرسم بالخطوط والنقط والتظليل.</p>
+      <span class="tag gen">أساسيات الرسم</span>
+    </div>
+  </details>
+
+  <details class="card">
+    <summary><span class="num">١١</span><span>الضوء أساس الألوان</span></summary>
+    <div class="body">
+      <p><b>الضوء هو أساس الألوان</b>، وبيتكوّن من <b>سبعة ألوان</b> هي ألوان الطيف: الأحمر، البرتقالي، الأصفر، الأخضر، الأزرق، النيلي، البنفسجي.</p>
+      <p>لو السؤال قال «أربعة ألوان» يبقى <b>خطأ</b>.</p>
+      <span class="tag gen">أساسيات الرسم</span>
+    </div>
+  </details>
+
+  <details class="card">
+    <summary><span class="num">١٢</span><span>الألوان الأساسية والثانوية</span></summary>
+    <div class="body">
+      <p><b>الأساسية</b>: <b>الأصفر، الأحمر، الأزرق</b> — مفيش لونين يتخلطوا ويعملوهم.</p>
+      <p><b>الثانوية (المركبة)</b> — من خلط الأساسية:</p>
+      <ul>
+        <li>أصفر + أزرق = <b>أخضر</b></li>
+        <li>أحمر + أصفر = <b>برتقالي</b></li>
+        <li>أحمر + أزرق = <b>بنفسجي</b></li>
+      </ul>
+      <span class="tag gen">أساسيات الرسم</span>
+    </div>
+  </details>
+
+  <details class="card">
+    <summary><span class="num">١٣</span><span>ساخنة، باردة، حيادية</span></summary>
+    <div class="body">
+      <p><b>الساخنة</b>: الأحمر والبرتقالي والأصفر — إحساس بالدفء والحيوية.</p>
+      <p><b>الباردة</b>: الأزرق والأخضر والنيلي — إحساس بالبرودة والهدوء.</p>
+      <p><b>الحيادية</b>: الأبيض والأسود والرمادي والبني — مش من الساخنة ولا الباردة، وبتتغير لما تضيف لها لون ساخن أو بارد.</p>
+      <span class="tag gen">أساسيات الرسم</span>
+    </div>
+  </details>
+
+  <details class="card">
+    <summary><span class="num">١٤</span><span>التذوق الفني والزخرفة الإسلامية</span></summary>
+    <div class="body">
+      <p><b>التذوق الفني</b>: القدرة على تقدير جماليات العمل الفني وتحليل عناصره.</p>
+      <p><b>الزخرفة الإسلامية</b>: بتعتمد على الخطوط والأشكال <b>الهندسية</b> و<b>النباتية</b> المتشابكة والمتكررة، ومنها الخط العربي كعنصر زخرفي.</p>
+      <span class="tag gen">أساسيات متكررة في المراجعات</span>
+    </div>
+  </details>
+
+  <details class="card">
+    <summary><span class="num">١٥</span><span>التعبير الفني: الأفراح الشعبية والحركة</span></summary>
+    <div class="body">
+      <p>من موضوعات التعبير في المنهج: <b>الأفراح الشعبية</b> كجزء من الحياة اليومية — وبتختلف من الريف للمدينة للساحل للبدو للنوبة في العادات والتقاليد، والتعبير الحركي والغنائي وأسلوب التزيين.</p>
+      <p>لو طلبوا منك ترسم مشهد أفراح شعبية، لازم تأكد على عنصر <b>الحركة</b>، وتستخدم الألوان اللي تناسب الجو.</p>
+      <span class="tag moz">من مقرر الثقافة الفنية</span>
+    </div>
+  </details>
+
+  <div class="note">الكروت اللي مكتوب عليها «من مقرر الثقافة الفنية» مبنية على مقرر مكتب مستشار التربية الفنية ومراجعات الوزارة لأولى إعدادي. واللي مكتوب عليها «أساسيات الرسم» هي أساسيات التربية الفنية اللي بتتكرر في مراجعات أولى إعدادي كل سنة.</div>
+</section>
+
+<!-- ================= الأسئلة ================= -->
+<section id="quiz">
+  <h2>الأسئلة — ١٠ أسئلة بتصحيح فوري</h2>
+  <p class="hint">اختار الإجابة، هتعرف على طول صح ولا غلط وليه. في الآخر درجتك من ١٠، والأسئلة اللي غلطت فيها هتيجي في الآخر.</p>
+
+  <div class="quizbox">
+    <div class="qtop">
+      <div class="lbl" id="setlbl">الجولة الأولى</div>
+      <div class="counter" id="counter"></div>
+    </div>
+    <div class="bar"><i id="prog"></i></div>
+    <div id="stage"></div>
+  </div>
+</section>
+
+<!-- ================= العملي ================= -->
+<section id="practical">
+  <h2>العملي — الرسم والتظليل</h2>
+  <p class="hint">الجزء ده هو اللي بياخد الدرجة الكبيرة، وجهّزه من الليلة.</p>
+
+  <div class="pcard">
+    <h3><span class="dot"></span>إيه اللي تاخده معاك</h3>
+    <ul class="check">
+      <li><input type="checkbox" id="c1"><label for="c1">أقلام رصاص: <b>HB</b> للخطوط الخفيفة، <b>2B</b> للرسم، <b>4B</b> و<b>6B</b> للتظليل الغامق</label></li>
+      <li><input type="checkbox" id="c2"><label for="c2">ألوان خشبية أو فلوماستر (ولو المدرسة طالبة ألوان مائية/جواش خدها)</label></li>
+      <li><input type="checkbox" id="c3"><label for="c3">ممحاة ناعمة + براية</label></li>
+      <li><input type="checkbox" id="c4"><label for="c4">مسطرة</label></li>
+      <li><input type="checkbox" id="c5"><label for="c5">ورق رسم أو كارتون مقاس A4 (خد ورقتين احتياطي)</label></li>
+      <li><input type="checkbox" id="c6"><label for="c6">كليبس أو دبابيس ورق تثبّت الورقة</label></li>
+      <li><input type="checkbox" id="c7"><label for="c7">قماشة أو مناديل + كيس بلاستيك يحمي الورق</label></li>
+      <li><input type="checkbox" id="c8"><label for="c8">قلم جاف للاسم وكتابة بياناتك على الورقة</label></li>
+    </ul>
+    <p class="hint" style="margin:10px 0 0">لو المدرس قال أدوات معينة للامتحان، هي اللي تتحسب — دي القايمة الأساسية اللي بتغطي أي طلب.</p>
+  </div>
+
+  <div class="pcard">
+    <h3><span class="dot"></span>إزاي تظلل صح</h3>
+    <ul>
+      <li><b>ابدأ فاتح وكمّل غامق.</b> التظليل بيتبني بالطبقات، ومش بترجع تمسح الغامق.</li>
+      <li><b>خطوط متوازية وقريبة من بعض</b> (تهشير). لما تعوز أغمق: خطوط تانية فوقها في اتجاه تاني (تهشير متقاطع).</li>
+      <li><b>اضغط بالقلم مش بإيدك.</b> الضغط بيغمّق، الفرك بالصباع بيوسّخ الورقة.</li>
+      <li><b>حدد مصدر الضوء.</b> النور من ناحية واحدة → الظل في الجهة المقابلة، والجزء القريب من النور يفضل فاتح.</li>
+      <li><b>سيب الأبيض يشتغل.</b> أفتح بقعة في الرسمة هي اللي بتدي إحساس اللمعة (زي لمعة الكوباية).</li>
+      <li><b>خد بالك من الظل الواقع.</b> أي حاجة واقفة ليها ظل على الأرض تحت منها.</li>
+    </ul>
+  </div>
+
+  <div class="pcard">
+    <h3><span class="dot"></span>إزاي تبدأ الرسمة في ٥ خطوات</h3>
+    <ol class="steps">
+      <li><b>حط الخطة قبل القلم.</b> اقفل الورقة صح، سيب هوامش متساوية حوالين الرسمة، وحدد فين بتبدأ وفين بتخلص.</li>
+      <li><b>ارسم الأشكال الأساسية خفيف جدًا.</b> أي حاجة بتبدأ بشكل بسيط: دائرة، بيضاوي، مستطيل، مثلث — بضغط خفيف جدًا بالقلم HB.</li>
+      <li><b>قارن النسب وصحّح.</b> بص من بعيد وشوف: الطول للعرض صح؟ الراس كبيرة؟ الإيد قصيرة؟ عدّل قبل ما تفصّل.</li>
+      <li><b>فصّل التفاصيل.</b> حوّل الأشكال لأشكال حقيقية، ضيف الخطوط المنحنية والتفاصيل الصغيرة، ولسه بضغط خفيف.</li>
+      <li><b>امسح خطوط البناء وظلل.</b> امسح الخطوط الزيادة، ابدأ التظليل من الغامق، وبعدين الألوان لو مطلوبة، وفي الآخر اكتب اسمك.</li>
+    </ol>
+  </div>
+
+  <div class="pcard">
+    <h3><span class="dot"></span>لو الموضوع رسمة أفراح شعبية</h3>
+    <ul>
+      <li>اختار مشهد فيه <b>حركة</b>: ناس بترقص، عروسة، طبلة ومزمار، أطفال بيلعبوا.</li>
+      <li>وزّع الناس في <b>أمامية وخلفية</b>: اللي قدام أكبر، اللي ورا أصغر — كده الرسمة ليها عمق.</li>
+      <li>حدد <b>بؤرة واحدة</b> للرسمة (العروسين مثلًا) وخليها أوضح وأكبر.</li>
+      <li>استخدم <b>ألوان سخنة</b> للفرح (أحمر، برتقالي، أصفر) وباردة للخلفية لو حبيت.</li>
+      <li>متسبش مساحات فاضية كتير، ومتزحمش الرسمة برضه — سيب مساحة تنفّس.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= الخطة ================= -->
+<section id="plan">
+  <h2>خطة الليلة (ساعة ونص)</h2>
+  <div class="pcard">
+    <ol class="steps">
+      <li><b>٢٠ دقيقة:</b> افتح الكروت الـ١٥ واقراها مرة واحدة بتركيز.</li>
+      <li><b>١٥ دقيقة:</b> اعمل الـ١٠ أسئلة. راجع الغلطات، وبعدين اعمل الجولة التانية.</li>
+      <li><b>٢٠ دقيقة:</b> تدريب إيد على ورقة زيادة: خطوط متوازية، تدرج من الفاتح للغامق، ومكعب بسيط بالظل.</li>
+      <li><b>٢٥ دقيقة:</b> ارسم رسمة كاملة بالخطوات الخمس (مشهد أو حاجة قدامك) وظللها.</li>
+      <li><b>١٠ دقايق:</b> جهّز شنطة الأدوات من القايمة فوق، ونام بدري — الرسم محتاج عين صاحية.</li>
+    </ol>
+  </div>
+</section>
+
+<div class="foot">
+  يوزر تعليمي · مراجعة التربية الفنية — أولى إعدادي — الترم الأول<br>
+  <a href="https://youzertaleemi.github.io/">الموقع</a> · <a href="https://youzertaleemi.github.io/quiz/religion-1prep-t1.html">كويز الدين</a> · <a href="https://youzertaleemi.github.io/quiz/science-1prep-t1.html">كويز العلوم</a>
+</div>
+
+</div>
+
+<script>
+var SETS = [
+ { name:"الجولة الأولى", qs:[
+  {q:"أبسط عناصر العمل الفني هو ...", o:["النقطة","الخط","المساحة","اللون"], a:0,
+   w:"النقطة أبسط عنصر، وهي البداية اللي منها تتكوّن الخطوط والمساحات."},
+  {q:"الأثر الناتج عن نقطة متحركة أو مجموعة نقاط متلاصقة يسمى ...", o:["الملمس","الخط","المساحة","اللون"], a:1,
+   w:"الخط هو أثر نقطة متحركة أو مجموعة نقاط متلاصقة."},
+  {q:"الملمس هو صفة للسطح، ومن أنواعه ...", o:["طويل وقصير","ساخن وبارد","ناعم وخشن","أساسي وثانوي"], a:2,
+   w:"الملمس صفة السطح: ناعم، خشن، صلب."},
+  {q:"الضوء أساس الألوان، ويتكون من ...", o:["أربعة ألوان","خمسة ألوان","ستة ألوان","سبعة ألوان"], a:3,
+   w:"ألوان الطيف سبعة: أحمر، برتقالي، أصفر، أخضر، أزرق، نيلي، بنفسجي."},
+  {q:"الألوان الأساسية هي ...", o:["الأصفر والأحمر والأزرق","الأخضر والبرتقالي والبنفسجي","الأبيض والأسود والرمادي","الأحمر والبرتقالي والأصفر"], a:0,
+   w:"الأساسية: أصفر، أحمر، أزرق — مفيش لونين يتخلطوا ويعملوهم."},
+  {q:"اللون البرتقالي ينتج من خلط ...", o:["الأزرق والأصفر","الأحمر والأصفر","الأحمر والأزرق","الأصفر والأخضر"], a:1,
+   w:"أحمر + أصفر = برتقالي. (أزرق + أصفر = أخضر، أحمر + أزرق = بنفسجي.)"},
+  {q:"الألوان الحيادية هي ...", o:["الأحمر والأزرق والأخضر","الأصفر والبرتقالي والأحمر","الأبيض والأسود والرمادي والبني","الأخضر والنيلي والبنفسجي"], a:2,
+   w:"الحيادية: أبيض، أسود، رمادي، بني — مش من الساخنة ولا الباردة."},
+  {q:"ارتبط الفن المصري القديم بشكل جوهري بـ ...", o:["الحروب فقط","العقيدة الدينية (البعث والخلود)","التجارة","الرياضة"], a:1,
+   w:"الفن المصري القديم ارتبط بعقيدة البعث والخلود بعد الموت."},
+  {q:"أهرامات الجيزة للملوك خوفو وخفرع ومنكاورع من أعظم إبداعات فنون العمارة في عصر ...", o:["الدولة القديمة","الدولة الحديثة","العصر اليوناني","العصر الإسلامي"], a:0,
+   w:"أهرامات الجيزة من عصر الدولة القديمة — لو السؤال قال الدولة الحديثة تبقى العبارة خطأ."},
+  {q:"القيمة الجمالية اللي معناها ترديد الحركة بصورة منتظمة بين الوحدة والتغير هي ...", o:["التوازن","الوحدة","الإيقاع","التذوق"], a:2,
+   w:"الإيقاع، وبيتحقق بالتكرار والتدرج والتنوع والاستمرار."}
+ ]},
+ { name:"الجولة التانية", qs:[
+  {q:"المساحة في العمل الفني هي ...", o:["الحيز اللي بيشغله الشكل أو البقعة الناتجة عن رسم خطوط","الأثر الناتج عن نقطة متحركة","صفة السطح من نعومة وخشونة","درجة غامق اللون"], a:0,
+   w:"المساحة هي الحيز/البقعة اللي بيشغلها الشكل في العمل الفني."},
+  {q:"الألوان الثانوية (المركبة) تنتج من ...", o:["خلط الألوان الأساسية","خلط الأبيض والأسود","الألوان الحيادية فقط","ألوان الطيف مباشرة"], a:0,
+   w:"الثانوية: خلط لونين أساسيين، زي الأخضر والبرتقالي والبنفسجي."},
+  {q:"اللون الأخضر ينتج من خلط ...", o:["الأحمر والأزرق","الأصفر والأزرق","الأحمر والأصفر","الأسود والأبيض"], a:1,
+   w:"أصفر + أزرق = أخضر."},
+  {q:"الألوان الباردة مثل ...", o:["الأحمر والبرتقالي","الأصفر والبرتقالي","الأزرق والأخضر","البني والرمادي"], a:2,
+   w:"الباردة: أزرق، أخضر، نيلي — بتدي إحساس بالبرودة والهدوء."},
+  {q:"الخط يلعب دورًا مهمًا في تكوين ...", o:["الألوان فقط","الأشكال والمساحات","الملمس فقط","الضوء"], a:1,
+   w:"الخط هو أداة تكوين الأشكال والمساحات."},
+  {q:"التوازن في العمل الفني معناه ...", o:["تكرار نفس الشكل في كل مكان","ترتيب العناصر بحيث يكمل كل منها الآخر","استخدام لون واحد","تلوين الخلفية بالأسود"], a:1,
+   w:"التوازن تنظيم شكلي، وبيتحقق بالتقابل بين العناصر غير المشابهة بشكل منسجم."},
+  {q:"الوحدة في العمل الفني معناها ...", o:["ترابط أجزاء العمل وخضوعها لنظام واحد","إن الرسمة كلها بلون واحد","إن الرسمة صغيرة الحجم","تكرار الرسمة مرتين"], a:0,
+   w:"الوحدة: العمل يترابط في نظام متسق متآلف تخضع له كل التفاصيل."},
+  {q:"من طرق تصنيع الحلي في الفن المصري القديم ...", o:["الطباعة والتغليف","الطلاء بالمينا والتفريغ والتحبيب","النسيج والتطريز","الرسم بالفحم"], a:1,
+   w:"من طرق تصنيع الحلي: الطلاء بالمينا، التفريغ، التحبيب (التقبيب)."},
+  {q:"لو طلبوا منك ترسم مشهد أفراح شعبية، لازم تأكد على عنصر ...", o:["السكون","الحركة","الظلام","التكرار"], a:1,
+   w:"موضوع الأفراح الشعبية بيطلب التأكيد على الحركة مع ألوان مناسبة."},
+  {q:"عشان تعمل تدرج من الفاتح للغامق بالقلم الرصاص، الأنسب إنك ...", o:["تبدأ بالضغط الشديد وتخفف في الآخر","تبدأ بخطوط خفيفة وتزوّد الضغط تدريجيًا","تفرك بالصباع","تستخدم قلم جاف"], a:1,
+   w:"التظليل بيتبني بالطبقات: خطوط خفيفة، وبعدين ضغط أكثر تدريجيًا. الفرك بالصباع بيوسّخ الورقة."}
+ ]}
+];
+
+var AR = "٠١٢٣٤٥٦٧٨٩";
+function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return AR[+d]; }); }
+
+var setIdx = 0, idx = 0, correct = 0, wrongs = [], locked = false;
+var stage = document.getElementById("stage");
+var counter = document.getElementById("counter");
+var prog = document.getElementById("prog");
+var setlbl = document.getElementById("setlbl");
+var PRAISE = ["شاطر! 👏","برافو يا بطل 💪","صح عليك ✅","كده تمام 🌟","إجابة صح 🎯","ماشي كده يا وحش 🔥"];
+
+function render(){
+  locked = false;
+  var set = SETS[setIdx], q = set.qs[idx];
+  setlbl.textContent = set.name;
+  counter.textContent = ar(idx+1) + " / " + ar(set.qs.length);
+  prog.style.width = ((idx)/set.qs.length*100) + "%";
+  var html = '<div class="qcard"><p class="q">' + q.q + '</p><div class="opts">';
+  for (var i=0;i<q.o.length;i++){
+    html += '<button type="button" class="opt" data-i="'+i+'"><span class="mark">' + ar(i+1) + '</span>' + q.o[i] + '</button>';
+  }
+  html += '</div><div class="fb" id="fb"></div><button type="button" class="next" id="next">السؤال اللي بعده ←</button></div>';
+  stage.innerHTML = html;
+  var opts = stage.querySelectorAll(".opt");
+  for (var k=0;k<opts.length;k++){ opts[k].addEventListener("click", pick); }
+  document.getElementById("next").addEventListener("click", onNext);
+}
+
+function pick(e){
+  if (locked) return;
+  locked = true;
+  var chosen = +e.currentTarget.getAttribute("data-i");
+  var q = SETS[setIdx].qs[idx];
+  var opts = stage.querySelectorAll(".opt");
+  for (var i=0;i<opts.length;i++){ opts[i].disabled = true; }
+  var fb = document.getElementById("fb");
+  var next = document.getElementById("next");
+
+  if (chosen === q.a){
+    correct++;
+    opts[chosen].classList.add("good");
+    for (var j=0;j<opts.length;j++){ if (j!==chosen) opts[j].classList.add("dim"); }
+    fb.className = "fb ok show";
+    fb.innerHTML = PRAISE[Math.floor(Math.random()*PRAISE.length)] + '<span class="why">' + q.w + '</span>';
+  } else {
+    opts[chosen].classList.add("bad");
+    opts[q.a].classList.add("good");
+    fb.className = "fb no show";
+    fb.innerHTML = 'مش مشكلة، شوف الإجابة الصح 👆<span class="why">' + q.w + '</span>';
+    wrongs.push({q:q});
+  }
+  next.textContent = (idx === SETS[setIdx].qs.length-1) ? "شوف درجتك ←" : "السؤال اللي بعده ←";
+  prog.style.width = ((idx+1)/SETS[setIdx].qs.length*100) + "%";
+  if (navigator.vibrate){ try{ navigator.vibrate(chosen===q.a?18:0); }catch(err){} }
+}
+
+function onNext(){
+  if (idx < SETS[setIdx].qs.length-1){ idx++; render(); window.scrollTo({top: document.getElementById("quiz").offsetTop - 60, behavior:"smooth"}); }
+  else { showScore(); }
+}
+
+function showScore(){
+  var set = SETS[setIdx], n = set.qs.length, pct = Math.round(correct/n*100);
+  var msg, sub;
+  if (correct === n){ msg = "كلهم صح! 🏆"; sub = "ماشاء الله، انت جاهز للامتحان."; }
+  else if (correct >= n-2){ msg = "ممتاز جدًا يا بطل! 🥇"; sub = "شوية مراجعة على الغلطات وتبقى تمام."; }
+  else if (correct >= 7){ msg = "حلو أوي 💪"; sub = "راجع الغلطات اللي تحت واعمل الجولة التانية."; }
+  else if (correct >= 5){ msg = "كويس، محتاج مراجعة 🙂"; sub = "اقرا الكروت تاني وارجع للأسئلة."; }
+  else { msg = "يلا نراجع مع بعض 🤍"; sub = "متقلقش، اقرا الغلطات مرة واعمل الكروت تاني."; }
+
+  counter.textContent = "خلصت";
+  prog.style.width = "100%";
+  var html = '<div class="qcard"><div class="score">';
+  html += '<div class="big">' + ar(correct) + '</div>';
+  html += '<div class="of">من ' + ar(n) + ' سؤال</div>';
+  html += '<div class="msg">' + msg + '</div>';
+  html += '<div class="pct">' + sub + ' (' + ar(pct) + '٪)</div>';
+  html += '</div>';
+
+  if (wrongs.length){
+    html += '<div class="review"><h3>راجع دول تاني (' + ar(wrongs.length) + ')</h3><ol>';
+    for (var i=0;i<wrongs.length;i++){
+      html += '<li>' + wrongs[i].q.q + '<br><b>الإجابة الصح: ' + wrongs[i].q.o[wrongs[i].q.a] + '</b><br><span style="color:#6b6f76">' + wrongs[i].q.w + '</span></li>';
+    }
+    html += '</ol></div>';
+  } else {
+    html += '<div class="review"><h3>ولا غلطة! 🎯</h3></div>';
+  }
+
+  var other = (setIdx === 0) ? "جرّب الجولة التانية (١٠ أسئلة تانية) →" : "ارجع للجولة الأولى →";
+  html += '<button type="button" class="btn2 gold" id="other">' + other + '</button>';
+  html += '<button type="button" class="btn2" id="again">أعد نفس الجولة من الأول</button>';
+  html += '</div>';
+  stage.innerHTML = html;
+  document.getElementById("again").addEventListener("click", function(){ restart(setIdx); });
+  document.getElementById("other").addEventListener("click", function(){ restart(setIdx === 0 ? 1 : 0); });
+  window.scrollTo({top: document.getElementById("quiz").offsetTop - 60, behavior:"smooth"});
+}
+
+function restart(s){
+  setIdx = s; idx = 0; correct = 0; wrongs = []; render();
+  window.scrollTo({top: document.getElementById("quiz").offsetTop - 60, behavior:"smooth"});
+}
+
+render();
+</script>
+</body>
+</html>
